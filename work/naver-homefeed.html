@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM-Memory Home-Feed Retrieval (NAVER) — Nayeon Lee</title>
-<meta name="description" content="Case study: End-to-end ownership of LLM-based user memory home-feed retrievers at NAVER — modeling, co-search graph expansion, C++ serving, and online A/B rollout.">
+<title>LLM-memory home-feed retrieval (NAVER) | Nayeon Lee</title>
+<meta name="description" content="End-to-end ownership of LLM-based user memory home-feed retrievers at NAVER: modeling, co-search graph expansion, C++ serving, and online A/B rollout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -37,14 +37,14 @@
 <main>
   <article class="wrap">
     <header class="case-header">
-      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <a class="back-link" href="../index.html#work">← Back to selected work</a>
       <div class="badge-row">
         <span class="badge badge-prod">Production ML · End-to-End Ownership</span>
         <span class="badge">NAVER · Agentic App AI</span>
       </div>
-      <h1>LLM-Memory Home-Feed Retrieval</h1>
+      <h1>LLM-memory home-feed retrieval</h1>
       <p class="case-thesis">
-        Turning multi-surface user activity across search, shopping, short-form video, and live streaming into LLM-summarized user memory — and owning retrieval modeling, C++ serving, and online A/B rollout end to end.
+        Turning user activity across search, shopping, short-form video, and live streaming into LLM-summarized user memory, and owning retrieval modeling, C++ serving, and online A/B rollout end to end.
       </p>
 
       <div class="case-meta-grid">
@@ -71,8 +71,8 @@
     <section class="viz-panel" data-explorer="naver-pipeline" aria-label="Interactive four-stage home-feed retrieval pipeline">
       <div class="viz-header">
         <div>
-          <h2 class="viz-title">Four-Stage Retrieval Pipeline Explorer</h2>
-          <p class="viz-caption">Select any stage in the diagram or buttons below to inspect the failure point diagnosed, the fix shipped, and what moved.</p>
+          <h2 class="viz-title">Four-stage retrieval pipeline</h2>
+          <p class="viz-caption">Pick a stage below to see the bottleneck, the fix, and the outcome.</p>
         </div>
       </div>
 
@@ -136,94 +136,94 @@
       </div>
 
       <div class="stage-detail" data-step-panel="s1">
-        <h3>Stage 01 — Multi-Surface User Memory Selection</h3>
+        <h3>Stage 01: Multi-surface user memory selection</h3>
         <div class="stage-grid">
           <div class="stage-col">
             <div class="stage-col-label">Bottleneck</div>
-            <p>Raw user logs span search, shopping, short-form video, and live streaming. Naive selection either truncates genuine interests or floods retrieval with noisy one-off clicks.</p>
+            <p>Raw logs come from search, shopping, short-form video, and live streaming. Naive selection cuts off real interests or floods retrieval with noisy one-off clicks.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Engineering Fix</div>
-            <p>Refined memory selection across recent interests, long-term interests, and trending-topic signals so each retriever pulls from clean, representative LLM-summarized user memory.</p>
+            <div class="stage-col-label">Engineering fix</div>
+            <p>Refined memory selection across recent interests, long-term interests, and trending topics so each retriever reads cleaner LLM-summarized user memory.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Role in System</div>
-            <p>Establishes the foundation for both feed retrieval and downstream agentic features (next-step actions and personalized briefings).</p>
+            <div class="stage-col-label">Role in system</div>
+            <p>Feeds both home-feed retrieval and downstream agent features (next-step actions and personalized briefings).</p>
           </div>
         </div>
       </div>
 
       <div class="stage-detail" data-step-panel="s2" hidden>
-        <h3>Stage 02 — LLM Query Titles &amp; Co-Search-Graph Expansion</h3>
+        <h3>Stage 02: LLM query titles and co-search-graph expansion</h3>
         <div class="stage-grid">
           <div class="stage-col">
             <div class="stage-col-label">Bottleneck</div>
-            <p>Static interest summaries miss timely, fresh documents; naïve expansion drifts away from the user's actual intent into generic or off-topic items.</p>
+            <p>Static interest summaries miss timely documents, while loose expansion drifts into generic or off-topic items.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Engineering Fix</div>
-            <p>Improved LLM-generated query titles and designed a co-search-graph query expansion mapping user memory to currently trending keywords.</p>
+            <div class="stage-col-label">Engineering fix</div>
+            <p>Improved LLM-generated query titles and built a co-search-graph expansion mapping user memory to trending keywords.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Verified Outcome</div>
-            <p>Shipped the co-search-graph expansion to all users after online A/B testing confirmed a lift in next-day retention.</p>
+            <div class="stage-col-label">Outcome</div>
+            <p>Shipped the co-search-graph expansion to all users after online A/B testing improved next-day retention.</p>
           </div>
         </div>
       </div>
 
       <div class="stage-detail" data-step-panel="s3" hidden>
-        <h3>Stage 03 — Ranker-Aligned Candidate Ordering &amp; Supply</h3>
+        <h3>Stage 03: Ranker-aligned candidate ordering and supply</h3>
         <div class="stage-grid">
           <div class="stage-col">
             <div class="stage-col-label">Bottleneck</div>
-            <p>Even relevant retrieved candidates fail to reach users when candidate ordering misaligns with downstream ranker expectations or when candidate supply is too thin.</p>
+            <p>Relevant candidates still lose exposure when ordering does not match what the downstream ranker expects or when supply is thin.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Engineering Fix</div>
-            <p>Redesigned candidate ordering into the ranker and expanded high-quality supply so personalized candidates compete effectively on content quality and relevance.</p>
+            <div class="stage-col-label">Engineering fix</div>
+            <p>Adjusted candidate ordering into the ranker and broadened candidate supply so personalized items compete well on quality and relevance.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Verified Outcome</div>
-            <p>Increased both retriever exposure and overall content quality without degrading feed-level health metrics.</p>
+            <div class="stage-col-label">Outcome</div>
+            <p>Raised both retriever exposure and overall content quality without hurting feed health metrics.</p>
           </div>
         </div>
       </div>
 
       <div class="stage-detail" data-step-panel="s4" hidden>
-        <h3>Stage 04 — C++ Serving, Offline Harness &amp; Online A/B Rollout</h3>
+        <h3>Stage 04: C++ serving, offline harness, and online A/B rollout</h3>
         <div class="stage-grid">
           <div class="stage-col">
             <div class="stage-col-label">Bottleneck</div>
-            <p>Live A/B traffic is expensive and noisy; shipping unvalidated ideas slows iteration and risks hurting feed experience.</p>
+            <p>Live A/B traffic is expensive and noisy. Shipping unvalidated ideas slows iteration and risks hurting feed quality.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Engineering Fix</div>
-            <p>Owned C++ serving integration, Spark/Airflow data pipelines, offline evaluation harnesses, and log-replay simulations prior to live A/B experiments.</p>
+            <div class="stage-col-label">Engineering fix</div>
+            <p>Owned C++ serving integration, Spark/Airflow data pipelines, offline evaluation harnesses, and log-replay simulations before live tests.</p>
           </div>
           <div class="stage-col">
-            <div class="stage-col-label">Verified Outcome</div>
-            <p>Roughly doubled the home-feed share served by memory-based models in about a month while lifting feed-wide clicks and visits — strongest among dormant users.</p>
+            <div class="stage-col-label">Outcome</div>
+            <p>Roughly doubled the home-feed share served by memory-based models in about a month while lifting feed-wide clicks and visits, especially among dormant users.</p>
           </div>
         </div>
       </div>
-      <p class="viz-footnote">Generalized architecture diagram reflecting public scope only; internal system identifiers and proprietary metrics are omitted.</p>
+      <p class="viz-footnote">Generalized architecture diagram based on public scope; internal identifiers and proprietary metrics are omitted.</p>
     </section>
 
     <!-- Visual 2: Evidence-First Workflow -->
     <section class="case-section">
-      <h2>Problem &amp; Context</h2>
+      <h2>Why LLM user memory</h2>
       <p>
-        Large consumer home feeds rely heavily on collaborative filtering and short-term click history. Those signals work well for highly active users, but degrade when users return after dormancy or span multiple surfaces (search, shopping, video, live streaming) whose intents do not translate directly across item IDs.
+        Large home feeds depend heavily on collaborative filtering and recent click history. Those signals work for active users, but thin out when users return after dormancy or span multiple surfaces (search, shopping, video, live streaming) whose intents do not map cleanly across item IDs.
       </p>
       <p>
-        LLM-summarized user memory bridges cross-surface behavior in natural language, enabling retrievers that understand <em>what</em> a user cares about — not only which item IDs they tapped last. However, turning an LLM memory prototype into a major share of production home-feed traffic requires solving bottlenecks at every stage of the retrieval-to-ranking funnel.
+        Summarizing cross-surface activity into natural-language user memory lets retrievers match what a user cares about beyond recent item IDs. Turning that prototype into a major share of production traffic required fixing bottlenecks across all four stages above.
       </p>
     </section>
 
     <section class="case-section">
-      <h2>Evidence-First Experimentation Flow</h2>
+      <h2>How we gate experiments before live traffic</h2>
       <p>
-        Rather than treating online A/B tests as a scratchpad, every change passed through an offline verification gate before consuming live traffic — separating genuine gains from confounds and making limitations explicit.
+        Before consuming online A/B buckets, candidate changes run through offline harnesses and log-replay simulations. Ideas that fail offline thresholds or detectability checks get dropped early, saving live traffic.
       </p>
 
       <div class="viz-panel" style="margin-top:16px">
@@ -258,27 +258,24 @@
 
       <div class="callout-grid">
         <div class="callout-box">
-          <div class="callout-val">~2×</div>
-          <h3>Feed Share Expansion</h3>
-          <p>Roughly doubled the share of the home feed served by memory-based retrieval models in about one month via staged pipeline fixes.</p>
+          <h3>Full-stack ownership</h3>
+          <p>Worked across modeling, Spark/Airflow batch jobs, C++ serving code, and online A/B analysis so fixes did not stall at team handoffs.</p>
         </div>
         <div class="callout-box">
-          <div class="callout-val">Dormant ↑</div>
-          <h3>Broadest Lift Where Needed Most</h3>
-          <p>Lifted feed-wide clicks, visits, and content quality — with the strongest gains among dormant users who lack dense recent click history.</p>
+          <h3>Segment-level verification</h3>
+          <p>Tracked dormant and low-activity users separately from heavy users, confirming the memory retrievers helped most where click history is sparse.</p>
         </div>
         <div class="callout-box">
-          <div class="callout-val">Next-Day ↑</div>
-          <h3>Co-Search-Graph Shipping</h3>
-          <p>Mapped user memory to trending keywords via co-search graphs; shipped to all users after confirming next-day retention gains.</p>
+          <h3>Retention over vanity clicks</h3>
+          <p>Shipped co-search-graph trending expansion only after next-day retention and content quality moved in the right direction.</p>
         </div>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>Beyond Retrieval: Agentic Actions &amp; Briefings</h2>
+      <h2>Agentic actions and briefings</h2>
       <p>
-        Alongside core home-feed retrievers, I build LLM pipelines that translate the same structured user memory into proactive next-step actions and personalized briefings for the NAVER app's agent features — bridging passive feed recommendation and goal-oriented AI assistants.
+        Alongside core home-feed retrievers, I build LLM pipelines that turn the same structured user memory into next-step actions and personalized briefings for the NAVER app's agent features.
       </p>
     </section>
 

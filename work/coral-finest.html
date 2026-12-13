@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CORAL &amp; FINEST: Agentic Cultural RAG &amp; Fine-Grained Safety Eval (2026) — Nayeon Lee</title>
-<meta name="description" content="Case study: CORAL (Findings of ACL 2026, co-first author) and FINEST (Findings of EACL 2026, co-first author) — closing the loop from LLM evaluation to adaptive retrieval and fine-grained refinement.">
+<title>CORAL and FINEST: Agentic cultural RAG and fine-grained eval (2026) | Nayeon Lee</title>
+<meta name="description" content="CORAL (Findings of ACL 2026, co-first author) and FINEST (Findings of EACL 2026, co-first author): adaptive multilingual retrieval and fine-grained response refinement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -37,14 +37,14 @@
 <main>
   <article class="wrap">
     <header class="case-header">
-      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <a class="back-link" href="../index.html#work">← Back to selected work</a>
       <div class="badge-row">
         <span class="badge badge-research">Findings of ACL 2026 · Co-First Author</span>
         <span class="badge badge-research">Findings of EACL 2026 · Co-First Author</span>
       </div>
-      <h1>CORAL &amp; FINEST: From Cultural &amp; Safety Evaluation to Intervention</h1>
+      <h1>CORAL and FINEST: Using evaluation signals at inference time</h1>
       <p class="case-thesis">
-        Two 2026 papers moving from diagnosing LLM failures to fixing them at inference time — adapting multilingual retrieval space &amp; queries in an agentic loop (CORAL) and refining sensitive-topic answers with fine-grained evaluation feedback (FINEST).
+        Two 2026 papers that use evaluation signals to fix LLM outputs at inference time: CORAL updates corpora and queries in an adaptive multilingual retrieval loop, and FINEST refines answers on sensitive topics from scored feedback.
       </p>
 
       <div class="case-meta-grid">
@@ -78,8 +78,8 @@
     <section class="viz-panel" id="coral" data-explorer="coral-loop" aria-label="CORAL 5-step adaptive multilingual RAG loop">
       <div class="viz-header">
         <div>
-          <h2 class="viz-title">CORAL — Five-Step Agentic Multilingual RAG Loop (ACL 2026 Findings)</h2>
-          <p class="viz-caption">Standard mRAG locks into one static retrieval space (translation or fixed multilingual index), causing retrieval-condition misalignment. Click any step to inspect how CORAL adapts both corpus and query.</p>
+          <h2 class="viz-title">CORAL: Five-step adaptive multilingual RAG loop (ACL 2026 Findings)</h2>
+          <p class="viz-caption">Standard mRAG uses one fixed retrieval space (translation or a single multilingual index), causing retrieval-condition misalignment. Click any step to see how CORAL updates both corpus and query.</p>
         </div>
       </div>
 
@@ -161,24 +161,24 @@
       </div>
 
       <div class="stage-detail" data-step-panel="c1">
-        <h3>Step 01 — Dynamic Corpus Selection</h3>
-        <p>Instead of forcing every query into a single English-translated index or static multilingual vector space, CORAL selects which regional/linguistic corpora match the query's cultural grounding.</p>
+        <h3>Step 01: Dynamic corpus selection</h3>
+        <p>CORAL picks the regional or linguistic corpora that fit the query's cultural context, avoiding a single fixed English-translated index or static multilingual vector space.</p>
       </div>
       <div class="stage-detail" data-step-panel="c2" hidden>
-        <h3>Step 02 — Candidate Evidence Retrieval</h3>
-        <p>Retrieves documents from the currently selected retrieval space using the active probe query, preserving culturally situated terminology that naive translation often flattens.</p>
+        <h3>Step 02: Candidate evidence retrieval</h3>
+        <p>Retrieves documents from the selected corpora with the current query, keeping local terminology that translation often flattens.</p>
       </div>
       <div class="stage-detail" data-step-panel="c3" hidden>
-        <h3>Step 03 — Relevance &amp; Cultural Alignment Critique</h3>
-        <p>Evaluates retrieved passages not only for topical similarity, but also for whether the evidence reflects the target cultural and regional context — catching retrieval-condition misalignment early.</p>
+        <h3>Step 03: Relevance and cultural alignment critique</h3>
+        <p>Checks retrieved passages for both topical relevance and regional cultural fit to catch retrieval-condition misalignment early.</p>
       </div>
       <div class="stage-detail" data-step-panel="c4" hidden>
-        <h3>Step 04 — Sufficiency Gate</h3>
-        <p>Determines whether the verified evidence is sufficient to answer the culturally grounded question accurately. Sufficient evidence exits directly to generation; gaps trigger refinement.</p>
+        <h3>Step 04: Sufficiency check</h3>
+        <p>Checks whether the retrieved evidence is enough to answer the question accurately. Sufficient evidence goes straight to generation; gaps trigger refinement.</p>
       </div>
       <div class="stage-detail" data-step-panel="c5" hidden>
-        <h3>Step 05 — Joint Retrieval-Space &amp; Probe Refinement</h3>
-        <p>Re-selects the target corpora and rewrites the query based on what the critique found missing — achieving up to a <strong>+3.58%p accuracy gain</strong> on low-resource languages across two cultural QA benchmarks.</p>
+        <h3>Step 05: Joint corpus and query refinement</h3>
+        <p>Re-selects target corpora and rewrites the query based on what the critique found missing, achieving up to a +3.58%p accuracy gain on low-resource languages across two cultural QA benchmarks.</p>
       </div>
       <p class="viz-footnote">Source: <a href="https://arxiv.org/abs/2604.25676">CORAL (arXiv:2604.25676)</a>, Findings of ACL 2026.</p>
     </section>
@@ -187,8 +187,8 @@
     <section class="viz-panel" id="finest" aria-label="FINEST three-axis taxonomy and score-guided refinement pipeline">
       <div class="viz-header">
         <div>
-          <h2 class="viz-title">FINEST — Fine-Grained Sensitive-Topic Evaluation &amp; Refinement (EACL 2026 Findings)</h2>
-          <p class="viz-caption">LLMs often answer sensitive questions with overly cautious, vague refusals — trading helpfulness for safety. FINEST decomposes errors into three axes and feeds category-specific scores &amp; justifications back into refinement.</p>
+          <h2 class="viz-title">FINEST: Fine-grained sensitive-topic evaluation and refinement (EACL 2026 Findings)</h2>
+          <p class="viz-caption">LLMs often give overly cautious, vague answers to sensitive questions, trading helpfulness for safety. FINEST breaks errors into three axes and feeds category scores and justifications back into refinement.</p>
         </div>
       </div>
 
@@ -248,20 +248,18 @@
     </section>
 
     <section class="case-section">
-      <h2>Why These Two Papers Connect My Research and Industry Work</h2>
+      <h2>How these two papers build on my earlier work</h2>
       <p>
-        My 2023–2024 KAIST papers (<em>CREHate</em>, <em>KoBBQ</em>, <em>BLEnD</em>) established <strong>where</strong> LLMs fail across cultures and languages. <strong>CORAL</strong> and <strong>FINEST</strong> show how to turn those diagnostic signals into active runtime improvements:
+        My 2023–2024 KAIST papers (<em>CREHate</em>, <em>KoBBQ</em>, <em>BLEnD</em>) measured where LLMs fail across cultures and languages. CORAL and FINEST test what happens when you feed those evaluation signals back into inference:
       </p>
       <div class="callout-grid cols-2">
         <div class="callout-box">
-          <div class="callout-val">+3.58%p</div>
           <h3>CORAL (ACL 2026 Findings)</h3>
-          <p>Directly addresses BLEnD's low-resource cultural gap by letting an agentic retrieval loop iteratively rewrite both the retrieval space (corpora) and query probe based on cultural-alignment critique.</p>
+          <p>Fixes BLEnD's low-resource cultural gap at retrieval time by letting the model switch target corpora and rewrite the query after checking cultural alignment, without locking into one translated index.</p>
         </div>
         <div class="callout-box">
-          <div class="callout-val">−33.09%</div>
           <h3>FINEST (EACL 2026 Findings)</h3>
-          <p>Demonstrates that structured, score-and-justification evaluation feedback improves both safety and helpfulness on sensitive Korean questions far more effectively than unguided self-refinement.</p>
+          <p>Shows that giving category-specific scores and justifications reduces overly evasive or flawed answers on sensitive Korean questions far more than bare taxonomy prompts or unguided retries.</p>
         </div>
       </div>
     </section>

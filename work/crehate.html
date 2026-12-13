@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CREHate: Cross-Cultural Hate Speech Annotations (NAACL 2024) — Nayeon Lee</title>
-<meta name="description" content="Case study: CREHate (NAACL 2024 Resource Award, sole first author) and C3NLP 2023 — quantifying cross-cultural disagreement across 5 English-speaking countries and LLM Anglocentric bias.">
+<title>CREHate: Cross-cultural hate speech annotations (NAACL 2024) | Nayeon Lee</title>
+<meta name="description" content="CREHate (NAACL 2024 Resource Award, sole first author) and C3NLP 2023: cross-cultural disagreement across 5 English-speaking countries and LLM Anglocentric bias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -37,14 +37,14 @@
 <main>
   <article class="wrap">
     <header class="case-header">
-      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <a class="back-link" href="../index.html#work">← Back to selected work</a>
       <div class="badge-row">
         <span class="badge badge-research">NAACL 2024 · Sole First Author</span>
         <span class="badge badge-award">NAACL 2024 Resource Award</span>
       </div>
-      <h1>CREHate: Cross-Cultural Differences in English Hate Speech</h1>
+      <h1>CREHate: Cross-cultural differences in English hate speech</h1>
       <p class="case-thesis">
-        Even within a single language (English), annotators across five countries reach unanimous agreement on only 56.2% of posts — while zero-shot GPT-4 stays anchored ~80% to US labels and barely shifts (&lt;8%) when prompted by country.
+        Within English alone, annotators across five countries agree unanimously on only 56.2% of posts. Zero-shot GPT-4 matches US labels about 80% of the time and shifts less than 8% when prompted with another country.
       </p>
 
       <div class="case-meta-grid">
@@ -78,8 +78,8 @@
     <section class="viz-panel" aria-label="CREHate dataset composition and 5-country disagreement breakdown">
       <div class="viz-header">
         <div>
-          <h2 class="viz-title">Dataset Composition &amp; Five-Country Disagreement</h2>
-          <p class="viz-caption">1,580 English posts annotated independently across US, UK (GB), Australia (AU), Singapore (SG), and South Africa (ZA) — 5 annotators per country via majority vote.</p>
+          <h2 class="viz-title">Dataset composition and five-country disagreement</h2>
+          <p class="viz-caption">1,580 English posts labeled independently in the US, UK (GB), Australia (AU), Singapore (SG), and South Africa (ZA), with five annotators per country by majority vote.</p>
         </div>
       </div>
 
@@ -153,27 +153,27 @@
     </section>
 
     <section class="case-section">
-      <h2>01 · Problem &amp; Two-Step Construction</h2>
+      <h2>Why single-label English benchmarks fail</h2>
       <p>
-        Standard English hate speech benchmarks assume a single ground truth — overwhelmingly labeled by North American crowdworkers. That silently embeds one region's speech norms into global moderation models and LLM safety filters.
+        Standard English hate speech datasets assume one ground truth, mostly labeled by North American crowdworkers. That builds one region's norms into global moderation models and LLM safety filters.
       </p>
       <p>
-        CREHate isolates cultural variation <em>within</em> English through a two-step pipeline: (1) sampling North America-centric SBIC posts alongside newly collected culturally grounded Reddit and YouTube posts retrieved via country-specific hateful keyword surveys in AU, GB, SG, and ZA; and (2) running cross-cultural annotation on a custom Firebase platform with five annotators per country across all five regions (7,900 labels total).
+        CREHate isolates cultural variation within English in two steps: (1) sampling North America-centric SBIC posts alongside newly collected Reddit and YouTube posts found via country-specific keyword surveys in AU, GB, SG, and ZA; and (2) running cross-cultural annotation on a custom Firebase platform with five annotators per country across all five regions (7,900 labels total).
       </p>
     </section>
 
     <section class="case-section">
-      <h2>02 · Why Countries Disagree</h2>
+      <h2>What drives cross-country disagreement</h2>
       <p>
-        Bootstrap significance testing (10⁵ resamples) confirmed that culturally closer country pairs exhibit significantly higher label agreement. Qualitative error analysis traced cross-country disagreement primarily to three drivers: divergent interpretations of <strong>sarcasm</strong>, differing local norms on <strong>divisive sociopolitical topics</strong>, and annotator-level personal bias.
+        Disagreement came mostly from sarcasm, divisive sociopolitical topics, and individual annotator bias. Bootstrap testing (10⁵ resamples) confirmed that culturally closer country pairs agree more often.
       </p>
     </section>
 
     <!-- Visual 2: Research Lineage -->
     <section class="case-section" id="lineage">
-      <h2>03 · Research Lineage: From C3NLP 2023 to NAACL 2024</h2>
+      <h2>From C3NLP 2023 to NAACL 2024</h2>
       <p>
-        CREHate grew directly out of my earlier first-author workshop paper, <em>Hate Speech Classifiers are Culturally Insensitive</em> (C3NLP @ ACL 2023), where we evaluated monolingual Korean (KOLD), English (SBIC), and Arabic (AHS) classifiers on cross-translated test sets filtered via Round-Trip Translation SBERT similarity (RTT-SBERT) to rule out translation artifacts.
+        CREHate grew directly out of my earlier first-author workshop paper, <em>Hate Speech Classifiers are Culturally Insensitive</em> (C3NLP @ ACL 2023), where we tested monolingual Korean (KOLD), English (SBIC), and Arabic (AHS) classifiers on cross-translated sets filtered with Round-Trip Translation SBERT similarity (RTT-SBERT) to rule out translation errors.
       </p>
 
       <div class="viz-panel" style="margin-top:16px">

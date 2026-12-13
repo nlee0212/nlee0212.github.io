@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM Post-Training &amp; Agentic Sensor Streams (Samsung Research) — Nayeon Lee</title>
+<title>LLM post-training and agentic sensor streams (Samsung Research) | Nayeon Lee</title>
 <meta name="description" content="Case study: Full-cycle LLM supervised fine-tuning, synthetic data validation for currency/unit translation, and agentic appliance sensor intent detection at Samsung Research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,14 +37,14 @@
 <main>
   <article class="wrap">
     <header class="case-header">
-      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <a class="back-link" href="../index.html#work">← Back to selected work</a>
       <div class="badge-row">
         <span class="badge badge-prod">Production ML · LLM Foundation Part → Agentic AI Part</span>
         <span class="badge">Samsung Research</span>
       </div>
-      <h1>LLM Post-Training &amp; Agentic Sensor Streams</h1>
+      <h1>LLM post-training and agentic sensor streams</h1>
       <p class="case-thesis">
-        Started in Samsung Research's LLM Foundation Part owning full-cycle SFT data quality and synthetic translation pipelines that powered on-device distillation, then moved to the Agentic AI Part to build stateful intent detection over streaming appliance telemetry.
+        Started in Samsung Research's LLM Foundation Part owning SFT data quality and synthetic translation pipelines for on-device distillation, then moved to the Agentic AI Part to build stateful intent detection over appliance sensor streams.
       </p>
 
       <div class="case-meta-grid">
@@ -71,8 +71,8 @@
     <section class="viz-panel" data-tabs="samsung-tracks" aria-label="Samsung Research dual-track architecture diagrams">
       <div class="viz-header">
         <div>
-          <h2 class="viz-title">System Architecture Across Both Parts</h2>
-          <p class="viz-caption">Switch between my earlier work in the LLM Foundation Part (SFT data engine) and my subsequent move to the Agentic AI Part (streaming sensor intent detection).</p>
+          <h2 class="viz-title">System architecture across both parts</h2>
+          <p class="viz-caption">Switch between my earlier work in the LLM Foundation Part (SFT data engine) and my later work in the Agentic AI Part (sensor intent detection).</p>
         </div>
         <div class="tab-bar" role="tablist" aria-label="Select Samsung Research part">
           <button type="button" class="tab-btn" role="tab" data-tab-btn="sft" aria-selected="true">Part 1 · LLM Foundation (SFT)</button>
@@ -167,46 +167,43 @@
             <text x="628" y="116" fill="var(--muted)" font-size="11.5">Closes sensor-to-action loop</text>
           </svg>
         </div>
-        <p class="viz-footnote">Agentic AI Part: Stateful intent detection bridging real-time physical appliance telemetry with an orchestration layer.</p>
+        <p class="viz-footnote">Agentic AI Part: Stateful intent detection connecting live appliance telemetry to a device orchestrator.</p>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>01 · LLM Foundation Part: Full-Cycle SFT &amp; Translation Synthesis</h2>
+      <h2>LLM Foundation Part: Full-cycle SFT and translation synthesis</h2>
       <p>
-        Early post-training runs frequently hit a data-quality ceiling long before hitting model capacity. On Samsung's in-house LLM, I owned supervised fine-tuning across the entire cycle — from error analysis and dataset engineering to training recipes and benchmark evaluation.
+        Early post-training runs often hit a data-quality ceiling before hitting model capacity. On Samsung's in-house LLM, I owned supervised fine-tuning from error analysis and dataset engineering through training recipes and benchmark evaluation.
       </p>
       <ul>
-        <li><strong>Data hygiene &amp; reproducibility</strong>: Tracked down and fixed a shared filtering bug affecting training data, standardized math and science output formats across datasets, and automated dataset versioning and mixture generation so experiments were cleanly repeatable.</li>
-        <li><strong>Currency &amp; unit translation end to end</strong>: Real-world translation errors around numerical units and currencies degrade user trust immediately. I built news-grounded synthetic data pipelines paired with rule-based seed generators and automatic validators — enabling the in-house model to outperform much larger open models on the internal benchmark.</li>
-        <li><strong>Downstream impact</strong>: The resulting release delivered substantial improvements across six benchmarks and became the teacher model for Samsung's on-device LLMs.</li>
+        <li>Tracked down and fixed a shared filtering bug in training data, standardized math and science output formats across datasets, and automated dataset versioning and mixture generation for repeatable runs.</li>
+        <li>Built currency and unit translation pipelines end to end using news-grounded synthetic data, rule-based seed generators, and automatic validators. The in-house model outperformed much larger open models on the internal benchmark.</li>
+        <li>The resulting release improved substantially across six benchmarks and became the teacher model for Samsung's on-device LLMs.</li>
       </ul>
     </section>
 
     <section class="case-section">
-      <h2>02 · Agentic AI Part: Home &amp; Factory Sensor Streams</h2>
+      <h2>Agentic AI Part: Home and factory sensor streams</h2>
       <p>
-        After moving from the LLM Foundation Part to the Agentic AI Part, the input modality shifted from static text prompts to continuous, stateful physical environments. Rather than waiting for explicit user chat queries, agentic appliances must interpret streams of sensor events and decide when a meaningful intent has emerged.
+        After moving from the LLM Foundation Part to the Agentic AI Part, the inputs changed from static text prompts to continuous, stateful physical environments. In smart-home and factory scenarios, appliances do not wait for chat queries; the model reads streams of sensor events and decides when a meaningful intent has occurred.
       </p>
       <p>
-        I built a model for Agentic Home and Agentic Factory scenarios that monitors appliance sensor streams, detects actionable intent in context, and passes structured signals to the device orchestrator for execution.
+        I built a model for Agentic Home and Agentic Factory scenarios that monitors appliance sensor streams, detects actionable intent in context, and sends structured signals to the device orchestrator.
       </p>
 
       <div class="callout-grid">
         <div class="callout-box">
-          <div class="callout-val">6</div>
-          <h3>Benchmarks Lifted</h3>
-          <p>Substantial gains across six evaluation suites on the next in-house LLM release after SFT data and recipe overhaul.</p>
+          <h3>Fix shared bugs before tuning</h3>
+          <p>Repairing a shared data filter and standardizing math/science formats moved six benchmarks more reliably than tweaking training hyperparameters.</p>
         </div>
         <div class="callout-box">
-          <div class="callout-val">Teacher</div>
-          <h3>On-Device Distillation</h3>
-          <p>Post-trained model reached the quality bar required to serve as the teacher model for smaller on-device LLMs.</p>
+          <h3>Pair synthesis with deterministic checks</h3>
+          <p>Combining news-grounded seeds with rule-based automatic validators kept synthetic currency and unit examples accurate at scale.</p>
         </div>
         <div class="callout-box">
-          <div class="callout-val">E2E</div>
-          <h3>Data → Validation → Agent</h3>
-          <p>Combined deterministic rule-based validators with LLM synthesis to fix concrete failure modes without manual scaling bottlenecks.</p>
+          <h3>Stateful streams over single turns</h3>
+          <p>Moving to the Agentic AI Part meant inferring actionable intent from evolving appliance state and emitting clean signals for an orchestrator.</p>
         </div>
       </div>
     </section>

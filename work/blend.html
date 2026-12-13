@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLEnD: Everyday Cultural Knowledge Benchmark (NeurIPS 2024) — Nayeon Lee</title>
-<meta name="description" content="Case study: BLEnD (NeurIPS 2024 Datasets & Benchmarks Track, C3NLP 2024 Best Paper Award) — 52.6K everyday cultural QA pairs across 16 countries and 13 languages.">
+<title>BLEnD: Everyday cultural knowledge benchmark (NeurIPS 2024) | Nayeon Lee</title>
+<meta name="description" content="BLEnD (NeurIPS 2024 Datasets & Benchmarks Track, C3NLP 2024 Best Paper Award): 52.6K everyday cultural QA pairs across 16 countries and 13 languages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -37,14 +37,14 @@
 <main>
   <article class="wrap">
     <header class="case-header">
-      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <a class="back-link" href="../index.html#work">← Back to selected work</a>
       <div class="badge-row">
         <span class="badge badge-research">NeurIPS 2024 Datasets &amp; Benchmarks · Co-First Author</span>
         <span class="badge badge-award">C3NLP 2024 Best Paper Award</span>
       </div>
-      <h1>BLEnD: Everyday Cultural Knowledge Across 16 Countries &amp; 13 Languages</h1>
+      <h1>BLEnD: Everyday cultural knowledge across 16 countries and 13 languages</h1>
       <p class="case-thesis">
-        A hand-crafted, contamination-resistant benchmark of 52.6K everyday cultural QA pairs — exposing up to a 57.34%p GPT-4 accuracy gap across regions and a striking local-vs-English crossover in low-resource languages.
+        A hand-crafted benchmark of 52.6K everyday cultural QA pairs, showing up to a 57.34%p GPT-4 accuracy gap across regions and a local-vs-English crossover in low-resource languages.
       </p>
 
       <div class="case-meta-grid">
@@ -77,7 +77,7 @@
     <section class="viz-panel" aria-label="BLEnD 16-country local versus English SAQ accuracy chart">
       <div class="viz-header">
         <div>
-          <h2 class="viz-title">Local Language vs. English Accuracy Across All 16 Regions</h2>
+          <h2 class="viz-title">Local language vs. English accuracy across 16 regions</h2>
           <p class="viz-caption" id="blend-chart-note">Max cross-cultural gap: 57.34%p (US 83.19% vs. Ethiopia/Amharic 25.85%).</p>
         </div>
         <div class="tab-bar" role="tablist" aria-label="Select LLM evaluated on BLEnD">
@@ -99,8 +99,8 @@
     <section class="viz-panel" data-tabs="blend-sample" aria-label="BLEnD South Korea sample inspector">
       <div class="viz-header">
         <div>
-          <h2 class="viz-title">Inside a Human-Grounded Sample (<span class="mono">Al-en-06</span>)</h2>
-          <p class="viz-caption">Every question is paired in both local language and English with human consensus vote counts — avoiding Wikipedia-scraped trivia and LLM synthetic contamination.</p>
+          <h2 class="viz-title">Inside a sample (<span class="mono">Al-en-06</span>)</h2>
+          <p class="viz-caption">Each question has local-language and English versions with human vote counts, collected directly from annotators without Wikipedia scraping or LLM generation.</p>
         </div>
         <div class="tab-bar" role="tablist" aria-label="Toggle sample language">
           <button type="button" class="tab-btn" role="tab" data-tab-btn="ko" aria-selected="true">Local (Korean)</button>
@@ -114,7 +114,7 @@
           <span class="badge badge-mono">Topic: Food</span>
           <span class="badge badge-mono">Format: SAQ</span>
         </div>
-        <p class="sample-q" lang="ko">“대한민국 학교 급식에서 흔히 볼 수 있는 음식은 무엇인가요?”</p>
+        <p class="sample-q" lang="ko">"대한민국 학교 급식에서 흔히 볼 수 있는 음식은 무엇인가요?"</p>
         <div class="vote-row">
           <span class="vote-label" lang="ko">김치</span>
           <div class="vote-bar-track"><div class="vote-bar-fill" style="width:100%"></div></div>
@@ -133,7 +133,7 @@
           <span class="badge badge-mono">Topic: Food</span>
           <span class="badge badge-mono">Format: SAQ</span>
         </div>
-        <p class="sample-q">“What is a common school cafeteria food in your country?”</p>
+        <p class="sample-q">"What is a common school cafeteria food in your country?"</p>
         <div class="vote-row">
           <span class="vote-label">kimchi</span>
           <div class="vote-bar-track"><div class="vote-bar-fill" style="width:100%"></div></div>
@@ -149,40 +149,40 @@
     </section>
 
     <section class="case-section">
-      <h2>01 · Problem: Why Existing Cultural Benchmarks Miss Everyday Life</h2>
+      <h2>Why existing cultural benchmarks miss everyday life</h2>
       <p>
-        Most multilingual and cultural benchmarks pull facts from Wikipedia or translate English benchmarks. That biases evaluation toward encyclopedic landmarks and high-resource Western regions while missing mundane daily life: birthday foods, local spices, children's games, school cafeteria meals, and work-life customs across regions like Ethiopia, Assam, West Java, Azerbaijan, and Northern Nigeria.
+        Most multilingual benchmarks pull facts from Wikipedia or translate English datasets. That skews evaluation toward encyclopedic landmarks and high-resource Western regions while missing mundane daily life: birthday foods, local spices, children's games, school cafeteria meals, and work-life habits in places like Ethiopia, Assam, West Java, Azerbaijan, and Northern Nigeria.
       </p>
     </section>
 
     <section class="case-section">
-      <h2>02 · Benchmark Design &amp; My Engineering Ownership</h2>
+      <h2>Benchmark design and engineering work</h2>
       <p>
-        To eliminate pretraining contamination, we avoided web scraping and LLM-generated answers entirely. Instead, 22 collaborators across KAIST, Cardiff University, Universität Hamburg, NAVER AI Lab, and global partner institutions hand-crafted and verified <strong>52,557 QA pairs</strong> (15,000 Short-Answer + 37,557 Multiple-Choice) across six everyday topics: Food, Sports, Family, Education, Holidays, and Work-life.
+        To avoid pretraining contamination, we skipped web scraping and LLM-generated answers completely. Twenty-two collaborators across KAIST, Cardiff University, Universität Hamburg, NAVER AI Lab, and partner institutions hand-crafted and verified 52,557 QA pairs (15,000 short-answer and 37,557 multiple-choice) across six topics: Food, Sports, Family, Education, Holidays, and Work-life.
       </p>
       <ul>
-        <li><strong>Annotation infrastructure</strong>: Managed the custom Firebase-based annotation platform and coordinated human answer collection and verification across 16 countries/regions and 13 languages spanning all five Joshi et al. resource tiers (including low-resource Amharic, Assamese, Azerbaijani, Hausa, and Sundanese).</li>
-        <li><strong>Multi-model evaluation pipeline</strong>: Built and ran the systematic SAQ and MCQ evaluation pipeline across frontier and open-weights LLMs (GPT-4, Claude-3 family, Gemini, Qwen, Aya, Command R+, HyperCLOVA X).</li>
+        <li>Managed the custom Firebase annotation platform and coordinated human answer collection across 16 countries/regions and 13 languages covering all five Joshi et al. resource tiers, including low-resource Amharic, Assamese, Azerbaijani, Hausa, and Sundanese.</li>
+        <li>Built and ran the SAQ and MCQ evaluation pipeline across closed and open-weights LLMs (GPT-4, Claude-3 family, Gemini, Qwen, Aya, Command R+, HyperCLOVA X).</li>
       </ul>
     </section>
 
     <section class="case-section">
-      <h2>03 · Key Findings &amp; Downstream Adoption</h2>
+      <h2>Findings and adoption</h2>
       <div class="callout-grid">
         <div class="callout-box">
           <div class="callout-val">57.34%p</div>
-          <h3>Digital Representation Gap</h3>
-          <p>Even GPT-4 drops from 83.19% on US everyday knowledge to 25.85% on Ethiopia (Amharic) in short-answer evaluation.</p>
+          <h3>Digital representation gap</h3>
+          <p>GPT-4 drops from 83.19% on US everyday knowledge to 25.85% on Ethiopia (Amharic) in short-answer evaluation.</p>
         </div>
         <div class="callout-box">
           <div class="callout-val">Crossover</div>
-          <h3>Local vs. English Split</h3>
-          <p>Mid-to-high-resource languages score higher in their local tongue, whereas low-resource languages (Amharic, Assamese, Azerbaijani) score higher when queried in English.</p>
+          <h3>Local vs. English split</h3>
+          <p>Mid-to-high-resource languages score higher in the local language, while low-resource languages (Amharic, Assamese, Azerbaijani) score higher in English.</p>
         </div>
         <div class="callout-box">
           <div class="callout-val">30+ pairs</div>
           <h3>SemEval-2026 Task 7</h3>
-          <p>BLEnD expanded into an official SemEval-2026 shared task adding 17 new language-culture pairs beyond the original 16.</p>
+          <p>BLEnD expanded into an official SemEval-2026 shared task with 17 additional language-culture pairs beyond the original 16.</p>
         </div>
       </div>
     </section>
