@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-Memory Home-Feed Retrieval (NAVER) — Nayeon Lee</title>
+<meta name="description" content="Case study: End-to-end ownership of LLM-based user memory home-feed retrievers at NAVER — modeling, co-search graph expansion, C++ serving, and online A/B rollout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Nayeon Lee</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Publications</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-cv" href="../cv.pdf">CV</a>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <article class="wrap">
+    <header class="case-header">
+      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <div class="badge-row">
+        <span class="badge badge-prod">Production ML · End-to-End Ownership</span>
+        <span class="badge">NAVER · Agentic App AI</span>
+      </div>
+      <h1>LLM-Memory Home-Feed Retrieval</h1>
+      <p class="case-thesis">
+        Turning multi-surface user activity across search, shopping, short-form video, and live streaming into LLM-summarized user memory — and owning retrieval modeling, C++ serving, and online A/B rollout end to end.
+      </p>
+
+      <div class="case-meta-grid">
+        <div>
+          <div class="case-meta-label">Role</div>
+          <div class="case-meta-val">ML Engineer · Home-Feed Retrieval</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Timeline</div>
+          <div class="case-meta-val">Mar 2026 – present</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Headline Impact</div>
+          <div class="case-meta-val">~2× home-feed share in ~1 mo · Dormant-user &amp; retention lifts</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Stack</div>
+          <div class="case-meta-val">Python, C++, Spark/Hive, Airflow, A/B Testing</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Visual 1: Interactive 4-Stage Pipeline Explorer -->
+    <section class="viz-panel" data-explorer="naver-pipeline" aria-label="Interactive four-stage home-feed retrieval pipeline">
+      <div class="viz-header">
+        <div>
+          <h2 class="viz-title">Four-Stage Retrieval Pipeline Explorer</h2>
+          <p class="viz-caption">Select any stage in the diagram or buttons below to inspect the failure point diagnosed, the fix shipped, and what moved.</p>
+        </div>
+      </div>
+
+      <div class="viz-canvas">
+        <svg viewBox="0 0 920 172" role="img" aria-label="Four-stage retrieval architecture from cross-surface user memory to C++ serving and A/B rollout">
+          <defs>
+            <marker id="arr-pipe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+
+          <!-- Stage 1 -->
+          <g class="svg-node is-active" data-svg-step="s1">
+            <rect class="node-box" x="12" y="22" width="204" height="122" rx="10"/>
+            <text x="28" y="46" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STAGE 01</text>
+            <text class="node-title" x="28" y="70" fill="var(--fg)" font-size="14" font-weight="600">Memory Selection</text>
+            <text x="28" y="94" fill="var(--muted)" font-size="11.5">Search · Shopping · Video</text>
+            <text x="28" y="114" fill="var(--muted)" font-size="11.5">Recent + Long-Term</text>
+          </g>
+
+          <line x1="216" y1="83" x2="240" y2="83" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-pipe)"/>
+
+          <!-- Stage 2 -->
+          <g class="svg-node" data-svg-step="s2">
+            <rect class="node-box" x="244" y="22" width="208" height="122" rx="10"/>
+            <text x="260" y="46" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STAGE 02</text>
+            <text class="node-title" x="260" y="70" fill="var(--fg)" font-size="14" font-weight="600">Query &amp; Trend Graph</text>
+            <text x="260" y="94" fill="var(--muted)" font-size="11.5">LLM query titles</text>
+            <text x="260" y="114" fill="var(--muted)" font-size="11.5">Co-search expansion</text>
+          </g>
+
+          <line x1="452" y1="83" x2="476" y2="83" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-pipe)"/>
+
+          <!-- Stage 3 -->
+          <g class="svg-node" data-svg-step="s3">
+            <rect class="node-box" x="480" y="22" width="204" height="122" rx="10"/>
+            <text x="496" y="46" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STAGE 03</text>
+            <text class="node-title" x="496" y="70" fill="var(--fg)" font-size="14" font-weight="600">Candidate Ordering</text>
+            <text x="496" y="94" fill="var(--muted)" font-size="11.5">Ranker-aligned order</text>
+            <text x="496" y="114" fill="var(--muted)" font-size="11.5">Supply &amp; quality</text>
+          </g>
+
+          <line x1="684" y1="83" x2="708" y2="83" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-pipe)"/>
+
+          <!-- Stage 4 -->
+          <g class="svg-node" data-svg-step="s4">
+            <rect class="node-box" x="712" y="22" width="196" height="122" rx="10"/>
+            <text x="728" y="46" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STAGE 04</text>
+            <text class="node-title" x="728" y="70" fill="var(--fg)" font-size="14" font-weight="600">Serving &amp; Rollout</text>
+            <text x="728" y="94" fill="var(--muted)" font-size="11.5">C++ · Airflow DAGs</text>
+            <text x="728" y="114" fill="var(--prod)" font-family="var(--font-mono)" font-size="11.5" font-weight="600">~2× feed share · A/B</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage-controls" role="group" aria-label="Select pipeline stage">
+        <button type="button" class="stage-btn" data-step-btn="s1" aria-pressed="true">01 Memory Selection</button>
+        <button type="button" class="stage-btn" data-step-btn="s2" aria-pressed="false">02 Query &amp; Co-Search Graph</button>
+        <button type="button" class="stage-btn" data-step-btn="s3" aria-pressed="false">03 Candidate Ordering &amp; Supply</button>
+        <button type="button" class="stage-btn" data-step-btn="s4" aria-pressed="false">04 C++ Serving &amp; A/B Rollout</button>
+      </div>
+
+      <div class="stage-detail" data-step-panel="s1">
+        <h3>Stage 01 — Multi-Surface User Memory Selection</h3>
+        <div class="stage-grid">
+          <div class="stage-col">
+            <div class="stage-col-label">Bottleneck</div>
+            <p>Raw user logs span search, shopping, short-form video, and live streaming. Naive selection either truncates genuine interests or floods retrieval with noisy one-off clicks.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Engineering Fix</div>
+            <p>Refined memory selection across recent interests, long-term interests, and trending-topic signals so each retriever pulls from clean, representative LLM-summarized user memory.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Role in System</div>
+            <p>Establishes the foundation for both feed retrieval and downstream agentic features (next-step actions and personalized briefings).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-detail" data-step-panel="s2" hidden>
+        <h3>Stage 02 — LLM Query Titles &amp; Co-Search-Graph Expansion</h3>
+        <div class="stage-grid">
+          <div class="stage-col">
+            <div class="stage-col-label">Bottleneck</div>
+            <p>Static interest summaries miss timely, fresh documents; naïve expansion drifts away from the user's actual intent into generic or off-topic items.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Engineering Fix</div>
+            <p>Improved LLM-generated query titles and designed a co-search-graph query expansion mapping user memory to currently trending keywords.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Verified Outcome</div>
+            <p>Shipped the co-search-graph expansion to all users after online A/B testing confirmed a lift in next-day retention.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-detail" data-step-panel="s3" hidden>
+        <h3>Stage 03 — Ranker-Aligned Candidate Ordering &amp; Supply</h3>
+        <div class="stage-grid">
+          <div class="stage-col">
+            <div class="stage-col-label">Bottleneck</div>
+            <p>Even relevant retrieved candidates fail to reach users when candidate ordering misaligns with downstream ranker expectations or when candidate supply is too thin.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Engineering Fix</div>
+            <p>Redesigned candidate ordering into the ranker and expanded high-quality supply so personalized candidates compete effectively on content quality and relevance.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Verified Outcome</div>
+            <p>Increased both retriever exposure and overall content quality without degrading feed-level health metrics.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-detail" data-step-panel="s4" hidden>
+        <h3>Stage 04 — C++ Serving, Offline Harness &amp; Online A/B Rollout</h3>
+        <div class="stage-grid">
+          <div class="stage-col">
+            <div class="stage-col-label">Bottleneck</div>
+            <p>Live A/B traffic is expensive and noisy; shipping unvalidated ideas slows iteration and risks hurting feed experience.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Engineering Fix</div>
+            <p>Owned C++ serving integration, Spark/Airflow data pipelines, offline evaluation harnesses, and log-replay simulations prior to live A/B experiments.</p>
+          </div>
+          <div class="stage-col">
+            <div class="stage-col-label">Verified Outcome</div>
+            <p>Roughly doubled the home-feed share served by memory-based models in about a month while lifting feed-wide clicks and visits — strongest among dormant users.</p>
+          </div>
+        </div>
+      </div>
+      <p class="viz-footnote">Generalized architecture diagram reflecting public scope only; internal system identifiers and proprietary metrics are omitted.</p>
+    </section>
+
+    <!-- Visual 2: Evidence-First Workflow -->
+    <section class="case-section">
+      <h2>Problem &amp; Context</h2>
+      <p>
+        Large consumer home feeds rely heavily on collaborative filtering and short-term click history. Those signals work well for highly active users, but degrade when users return after dormancy or span multiple surfaces (search, shopping, video, live streaming) whose intents do not translate directly across item IDs.
+      </p>
+      <p>
+        LLM-summarized user memory bridges cross-surface behavior in natural language, enabling retrievers that understand <em>what</em> a user cares about — not only which item IDs they tapped last. However, turning an LLM memory prototype into a major share of production home-feed traffic requires solving bottlenecks at every stage of the retrieval-to-ranking funnel.
+      </p>
+    </section>
+
+    <section class="case-section">
+      <h2>Evidence-First Experimentation Flow</h2>
+      <p>
+        Rather than treating online A/B tests as a scratchpad, every change passed through an offline verification gate before consuming live traffic — separating genuine gains from confounds and making limitations explicit.
+      </p>
+
+      <div class="viz-panel" style="margin-top:16px">
+        <div class="viz-canvas">
+          <svg viewBox="0 0 900 132" role="img" aria-label="Evidence-first workflow from offline harness and log replay to online A/B rollout">
+            <defs>
+              <marker id="arr-ev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L9 5 L0 9 Z" fill="var(--prod)"/>
+              </marker>
+            </defs>
+            <rect x="12" y="18" width="268" height="94" rx="9" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.3"/>
+            <text x="28" y="42" fill="var(--accent)" font-family="var(--font-mono)" font-size="10.5">GATE 1 · OFFLINE HARNESS</text>
+            <text x="28" y="65" fill="var(--fg)" font-size="14" font-weight="600">Error Analysis &amp; Replay</text>
+            <text x="28" y="88" fill="var(--muted)" font-size="11.5">Thresholds &amp; log simulations</text>
+
+            <line x1="280" y1="65" x2="314" y2="65" stroke="var(--prod)" stroke-width="1.7" marker-end="url(#arr-ev)"/>
+
+            <rect x="318" y="18" width="268" height="94" rx="9" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.3"/>
+            <text x="334" y="42" fill="var(--accent)" font-family="var(--font-mono)" font-size="10.5">GATE 2 · ONLINE A/B TEST</text>
+            <text x="334" y="65" fill="var(--fg)" font-size="14" font-weight="600">Controlled Evaluation</text>
+            <text x="334" y="88" fill="var(--muted)" font-size="11.5">Activity &amp; dormant segments</text>
+
+            <line x1="586" y1="65" x2="620" y2="65" stroke="var(--prod)" stroke-width="1.7" marker-end="url(#arr-ev)"/>
+
+            <rect x="624" y="18" width="264" height="94" rx="9" fill="var(--prod-soft)" stroke="var(--prod)" stroke-width="1.5"/>
+            <text x="640" y="42" fill="var(--prod)" font-family="var(--font-mono)" font-size="10.5">OUTCOME · FULL ROLLOUT</text>
+            <text x="640" y="65" fill="var(--prod)" font-size="14" font-weight="600">~2× Share + Retention</text>
+            <text x="640" y="88" fill="var(--prod)" font-size="11.5">Clicks, visits &amp; quality lifted</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout-box">
+          <div class="callout-val">~2×</div>
+          <h3>Feed Share Expansion</h3>
+          <p>Roughly doubled the share of the home feed served by memory-based retrieval models in about one month via staged pipeline fixes.</p>
+        </div>
+        <div class="callout-box">
+          <div class="callout-val">Dormant ↑</div>
+          <h3>Broadest Lift Where Needed Most</h3>
+          <p>Lifted feed-wide clicks, visits, and content quality — with the strongest gains among dormant users who lack dense recent click history.</p>
+        </div>
+        <div class="callout-box">
+          <div class="callout-val">Next-Day ↑</div>
+          <h3>Co-Search-Graph Shipping</h3>
+          <p>Mapped user memory to trending keywords via co-search graphs; shipped to all users after confirming next-day retention gains.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Beyond Retrieval: Agentic Actions &amp; Briefings</h2>
+      <p>
+        Alongside core home-feed retrievers, I build LLM pipelines that translate the same structured user memory into proactive next-step actions and personalized briefings for the NAVER app's agent features — bridging passive feed recommendation and goal-oriented AI assistants.
+      </p>
+    </section>
+
+    <nav class="case-pager" aria-label="Case study navigation">
+      <a class="pager-card" href="coral-finest.html">
+        <div class="pager-dir">← Previous case study</div>
+        <div class="pager-title">CORAL &amp; FINEST (ACL / EACL 2026)</div>
+      </a>
+      <a class="pager-card next" href="samsung-llm-agents.html">
+        <div class="pager-dir">Next case study →</div>
+        <div class="pager-title">LLM Post-Training &amp; Agentic Sensors (Samsung)</div>
+      </a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nayeon Lee</span>
+    <span><a href="../index.html">Portfolio Home</a> · <a href="../cv.pdf">CV (PDF)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

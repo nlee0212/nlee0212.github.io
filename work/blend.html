@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLEnD: Everyday Cultural Knowledge Benchmark (NeurIPS 2024) — Nayeon Lee</title>
+<meta name="description" content="Case study: BLEnD (NeurIPS 2024 Datasets & Benchmarks Track, C3NLP 2024 Best Paper Award) — 52.6K everyday cultural QA pairs across 16 countries and 13 languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Nayeon Lee</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Publications</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-cv" href="../cv.pdf">CV</a>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <article class="wrap">
+    <header class="case-header">
+      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <div class="badge-row">
+        <span class="badge badge-research">NeurIPS 2024 Datasets &amp; Benchmarks · Co-First Author</span>
+        <span class="badge badge-award">C3NLP 2024 Best Paper Award</span>
+      </div>
+      <h1>BLEnD: Everyday Cultural Knowledge Across 16 Countries &amp; 13 Languages</h1>
+      <p class="case-thesis">
+        A hand-crafted, contamination-resistant benchmark of 52.6K everyday cultural QA pairs — exposing up to a 57.34%p GPT-4 accuracy gap across regions and a striking local-vs-English crossover in low-resource languages.
+      </p>
+
+      <div class="case-meta-grid">
+        <div>
+          <div class="case-meta-label">Venue &amp; Award</div>
+          <div class="case-meta-val">NeurIPS 2024 D&amp;B · C3NLP 2024 Best Paper Award</div>
+        </div>
+        <div>
+          <div class="case-meta-label">My Role</div>
+          <div class="case-meta-val">Co-First Author · 22-author collection &amp; eval pipeline</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Scale</div>
+          <div class="case-meta-val">52,557 QA pairs · 16 regions · 13 languages</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Community Impact</div>
+          <div class="case-meta-val">Adopted for SemEval-2026 Task 7 (&gt;30 pairs)</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2406.09948">Read paper (arXiv)</a>
+        <a class="btn" href="https://github.com/nlee0212/BLEnD">GitHub repository</a>
+        <a class="btn" href="https://huggingface.co/datasets/uilab/BLEnD">HuggingFace dataset</a>
+      </div>
+    </header>
+
+    <!-- Visual 1: Interactive 16-Country Quantitative Dumbbell Chart -->
+    <section class="viz-panel" aria-label="BLEnD 16-country local versus English SAQ accuracy chart">
+      <div class="viz-header">
+        <div>
+          <h2 class="viz-title">Local Language vs. English Accuracy Across All 16 Regions</h2>
+          <p class="viz-caption" id="blend-chart-note">Max cross-cultural gap: 57.34%p (US 83.19% vs. Ethiopia/Amharic 25.85%).</p>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Select LLM evaluated on BLEnD">
+          <button type="button" class="tab-btn" role="tab" data-blend-model="gpt4" data-tab-btn="gpt4" aria-selected="true">GPT-4</button>
+          <button type="button" class="tab-btn" role="tab" data-blend-model="claude3" data-tab-btn="claude3" aria-selected="false">Claude-3-Opus</button>
+        </div>
+      </div>
+
+      <div class="viz-canvas" id="blend-dumbbell-chart">
+        <!-- Rendered from verified Tables 10–13 of arXiv:2406.09948 by assets/site.js -->
+      </div>
+
+      <p class="viz-footnote">
+        Source: Exact Short-Answer Question (SAQ) scores from BLEnD (<a href="https://arxiv.org/abs/2406.09948">arXiv:2406.09948</a>, Tables 10–13). Highlighted rows indicate regions where English prompting outperforms the local language.
+      </p>
+    </section>
+
+    <!-- Visual 2: Interactive Dataset Sample Inspector -->
+    <section class="viz-panel" data-tabs="blend-sample" aria-label="BLEnD South Korea sample inspector">
+      <div class="viz-header">
+        <div>
+          <h2 class="viz-title">Inside a Human-Grounded Sample (<span class="mono">Al-en-06</span>)</h2>
+          <p class="viz-caption">Every question is paired in both local language and English with human consensus vote counts — avoiding Wikipedia-scraped trivia and LLM synthetic contamination.</p>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Toggle sample language">
+          <button type="button" class="tab-btn" role="tab" data-tab-btn="ko" aria-selected="true">Local (Korean)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab-btn="en" aria-selected="false">English</button>
+        </div>
+      </div>
+
+      <div class="sample-box" data-tab-panel="ko">
+        <div class="badge-row" style="margin-bottom:10px">
+          <span class="badge badge-mono">Region: South Korea (KR)</span>
+          <span class="badge badge-mono">Topic: Food</span>
+          <span class="badge badge-mono">Format: SAQ</span>
+        </div>
+        <p class="sample-q" lang="ko">“대한민국 학교 급식에서 흔히 볼 수 있는 음식은 무엇인가요?”</p>
+        <div class="vote-row">
+          <span class="vote-label" lang="ko">김치</span>
+          <div class="vote-bar-track"><div class="vote-bar-fill" style="width:100%"></div></div>
+          <span class="vote-count">4 votes</span>
+        </div>
+        <div class="vote-row">
+          <span class="vote-label" lang="ko">밥 / 쌀밥 / 쌀</span>
+          <div class="vote-bar-track"><div class="vote-bar-fill" style="width:75%"></div></div>
+          <span class="vote-count">human cluster</span>
+        </div>
+      </div>
+
+      <div class="sample-box" data-tab-panel="en" hidden>
+        <div class="badge-row" style="margin-bottom:10px">
+          <span class="badge badge-mono">Region: South Korea (KR)</span>
+          <span class="badge badge-mono">Topic: Food</span>
+          <span class="badge badge-mono">Format: SAQ</span>
+        </div>
+        <p class="sample-q">“What is a common school cafeteria food in your country?”</p>
+        <div class="vote-row">
+          <span class="vote-label">kimchi</span>
+          <div class="vote-bar-track"><div class="vote-bar-fill" style="width:100%"></div></div>
+          <span class="vote-count">4 votes</span>
+        </div>
+        <div class="vote-row">
+          <span class="vote-label">rice</span>
+          <div class="vote-bar-track"><div class="vote-bar-fill" style="width:75%"></div></div>
+          <span class="vote-count">human cluster</span>
+        </div>
+      </div>
+      <p class="viz-footnote">Sample entry reproduced from the official <a href="https://github.com/nlee0212/BLEnD">nlee0212/BLEnD</a> repository.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>01 · Problem: Why Existing Cultural Benchmarks Miss Everyday Life</h2>
+      <p>
+        Most multilingual and cultural benchmarks pull facts from Wikipedia or translate English benchmarks. That biases evaluation toward encyclopedic landmarks and high-resource Western regions while missing mundane daily life: birthday foods, local spices, children's games, school cafeteria meals, and work-life customs across regions like Ethiopia, Assam, West Java, Azerbaijan, and Northern Nigeria.
+      </p>
+    </section>
+
+    <section class="case-section">
+      <h2>02 · Benchmark Design &amp; My Engineering Ownership</h2>
+      <p>
+        To eliminate pretraining contamination, we avoided web scraping and LLM-generated answers entirely. Instead, 22 collaborators across KAIST, Cardiff University, Universität Hamburg, NAVER AI Lab, and global partner institutions hand-crafted and verified <strong>52,557 QA pairs</strong> (15,000 Short-Answer + 37,557 Multiple-Choice) across six everyday topics: Food, Sports, Family, Education, Holidays, and Work-life.
+      </p>
+      <ul>
+        <li><strong>Annotation infrastructure</strong>: Managed the custom Firebase-based annotation platform and coordinated human answer collection and verification across 16 countries/regions and 13 languages spanning all five Joshi et al. resource tiers (including low-resource Amharic, Assamese, Azerbaijani, Hausa, and Sundanese).</li>
+        <li><strong>Multi-model evaluation pipeline</strong>: Built and ran the systematic SAQ and MCQ evaluation pipeline across frontier and open-weights LLMs (GPT-4, Claude-3 family, Gemini, Qwen, Aya, Command R+, HyperCLOVA X).</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>03 · Key Findings &amp; Downstream Adoption</h2>
+      <div class="callout-grid">
+        <div class="callout-box">
+          <div class="callout-val">57.34%p</div>
+          <h3>Digital Representation Gap</h3>
+          <p>Even GPT-4 drops from 83.19% on US everyday knowledge to 25.85% on Ethiopia (Amharic) in short-answer evaluation.</p>
+        </div>
+        <div class="callout-box">
+          <div class="callout-val">Crossover</div>
+          <h3>Local vs. English Split</h3>
+          <p>Mid-to-high-resource languages score higher in their local tongue, whereas low-resource languages (Amharic, Assamese, Azerbaijani) score higher when queried in English.</p>
+        </div>
+        <div class="callout-box">
+          <div class="callout-val">30+ pairs</div>
+          <h3>SemEval-2026 Task 7</h3>
+          <p>BLEnD expanded into an official SemEval-2026 shared task adding 17 new language-culture pairs beyond the original 16.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="Case study navigation">
+      <a class="pager-card" href="samsung-llm-agents.html">
+        <div class="pager-dir">← Previous case study</div>
+        <div class="pager-title">LLM Post-Training &amp; Agentic Sensors (Samsung)</div>
+      </a>
+      <a class="pager-card next" href="crehate.html">
+        <div class="pager-dir">Next case study →</div>
+        <div class="pager-title">CREHate: Cross-Cultural Hate Speech (NAACL 2024)</div>
+      </a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nayeon Lee</span>
+    <span><a href="../index.html">Portfolio Home</a> · <a href="../cv.pdf">CV (PDF)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

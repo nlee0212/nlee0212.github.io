@@ -3,362 +3,761 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nayeon Lee</title>
+<title>Nayeon Lee — Machine Learning Engineer &amp; NLP Researcher</title>
+<meta name="description" content="Nayeon Lee — Machine Learning Engineer at NAVER (Agentic App AI), ex-Samsung Research, KAIST CS MS. LLM-based user memory personalization, LLM post-training, agentic systems, and award-winning cross-cultural NLP research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<meta name="description" content="Nayeon Lee — applied scientist working on LLMs, personalization, and cultural awareness in NLP.">
-<style>
-:root{
-  --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e6e3dc; --card:#ffffff;
-  --accent:#2f5d8a; --accent-soft:#e8eff6; --award:#8a5a12; --award-soft:#f7eedd;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141413; --fg:#ecebe6; --muted:#9c9a93; --line:#2c2b28; --card:#1c1c1a;
-    --accent:#8db6df; --accent-soft:#1f2b37; --award:#e2b56b; --award-soft:#2e2618;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#141413; --fg:#ecebe6; --muted:#9c9a93; --line:#2c2b28; --card:#1c1c1a;
-  --accent:#8db6df; --accent-soft:#1f2b37; --award:#e2b56b; --award-soft:#2e2618;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);
-  font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  font-feature-settings:"ss01","ss06";-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
-.serif,.hero h1,.job h3,.card h3,h3.sub,nav .name{font-family:Newsreader,"Iowan Old Style",Georgia,serif;letter-spacing:-.01em}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
-nav .name{font-size:19px;font-weight:500;color:var(--fg)}
-nav .links{display:flex;gap:18px;font-size:14px;overflow-x:auto}
-nav .links a{color:var(--muted);white-space:nowrap}
-nav .links a:hover{color:var(--fg);text-decoration:none}
-header.hero{padding:64px 0 36px}
-.hero h1{font-size:48px;line-height:1.1;margin:0 0 8px;font-weight:500;letter-spacing:-.025em}
-.hero .ko{font-family:"Pretendard Variable",Pretendard,sans-serif;color:var(--muted);font-size:19px;font-weight:400;margin-left:8px;letter-spacing:0}
-.hero .role{font-size:17px;color:var(--muted);margin:0 0 22px}
-.hero p.lead{font-size:17.5px;line-height:1.75;max-width:680px;margin:0 0 22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
-.chips li{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;font-size:14px;padding:8px 15px;border:1px solid var(--line);border-radius:8px;
-  color:var(--fg);background:var(--card)}
-.btn:hover{border-color:var(--accent);text-decoration:none}
-section{padding:36px 0;border-top:1px solid var(--line)}
-section h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:650}
-.job{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;margin-bottom:30px}
-.job:last-child{margin-bottom:0}
-.job .when{color:var(--muted);font-size:14px;padding-top:2px}
-.job h3{margin:0;font-size:21px;font-weight:500}
-.job .org{color:var(--muted);font-size:15px;margin:0 0 8px}
-.job ul{margin:0;padding-left:18px}
-.job li{margin:4px 0}
-.pub{padding:14px 0;border-bottom:1px dashed var(--line)}
-.pub:last-child{border-bottom:0}
-.pub .t{font-weight:600;font-size:16.5px;letter-spacing:-.005em}
-.pub .en{font-size:14.5px;color:var(--fg);opacity:.78;margin-top:1px}
-.pub .a{color:var(--muted);font-size:14px;margin:3px 0}
-.pub .a b{color:var(--fg);font-weight:600}
-.pub .v{font-size:14px;font-style:italic}
-.pub .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px;align-items:center}
-.tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.tag.award{border-color:transparent;background:var(--award-soft);color:var(--award);font-weight:600}
-.tag.first{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
-.pub .meta a{font-size:13px}
-h3.sub{font-size:19px;font-weight:500;margin:28px 0 4px;color:var(--fg)}
-h3.sub:first-of-type{margin-top:0}
-.awards{list-style:none;margin:0;padding:0}
-.awards li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:7px 0}
-.awards .when{color:var(--muted);font-size:14px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.card h3{margin:0 0 6px;font-size:19px;font-weight:500}
-.card p{margin:0;font-size:15px;color:var(--muted)}
-footer{padding:30px 0 50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media (max-width:640px){
-  .wrap{padding:0 16px}
-  header.hero{padding:40px 0 26px}
-  .hero h1{font-size:31px}
-  .hero .ko{display:block;margin:4px 0 0}
-  .job,.awards li{grid-template-columns:1fr;gap:2px}
-  .cols{grid-template-columns:1fr}
-  nav .name{display:none}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="name" href="#top">Nayeon Lee</a>
-  <div class="links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#publications">Publications</a>
-    <a href="#awards">Awards</a>
-  </div>
-</div></nav>
-
-<div class="wrap" id="top">
-
-<header class="hero">
-  <h1>Nayeon Lee <span class="ko">이나연</span></h1>
-  <p class="role">Machine Learning Engineer · Agentic App AI, NAVER · Seoul</p>
-  <p class="lead">I work where large language models meet real users. At NAVER I build home-feed
-    recommendation models on top of LLM-based user memory; before that I trained LLMs and built
-    agentic models at Samsung Research, and studied <em>whose culture LLMs reflect</em> at KAIST.
-    What connects it all: I start from where users or models actually fail, make it measurable,
-    and fix it with data and modeling.</p>
-  <ul class="chips">
-    <li>AI agents</li><li>Personalization</li><li>LLM evaluation</li><li>LLM post-training</li>
-    <li>Cultural NLP</li><li>Benchmarks &amp; datasets</li>
-  </ul>
-  <div class="btns">
-    <a class="btn" href="mailto:nlee0212@kaist.ac.kr">Email</a>
-    <a class="btn" href="https://scholar.google.com/citations?user=C8MUVcEAAAAJ&amp;hl=en">Google Scholar</a>
-    <a class="btn" href="cv.pdf">CV (PDF)</a>
-    <a class="btn" href="https://www.linkedin.com/in/nayeon-lee-1081401bb/">LinkedIn</a>
-    <a class="btn" href="https://github.com/nlee0212">GitHub</a>
-  </div>
-</header>
-
-<section id="about">
-  <h2>About</h2>
-  <div class="cols">
-    <div class="card">
-      <h3>Personalization with LLM memory</h3>
-      <p>Turning users' activity across search, shopping, short-form video and live streaming into an
-        LLM-summarized personal memory, and using it to retrieve content people actually want in their feed.</p>
-    </div>
-    <div class="card">
-      <h3>Training &amp; agentic LLMs</h3>
-      <p>SFT across the full cycle — data synthesis and filtering, recipes, evaluation, error analysis —
-        plus agent models that reason over streaming, stateful sensor inputs.</p>
-    </div>
-    <div class="card">
-      <h3>Culture in NLP</h3>
-      <p>Datasets and benchmarks showing how hate-speech judgments, social bias, and everyday knowledge
-        differ across cultures and languages — and where LLMs fall short.</p>
-    </div>
-    <div class="card">
-      <h3>How I work</h3>
-      <p>Evidence first: offline harnesses, log replay and simulations before A/B tests, careful separation
-        of real effects from confounds, and plain statements of what the data cannot show.</p>
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Nayeon Lee</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#method">Method</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-cv" href="cv.pdf">CV</a>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
     </div>
   </div>
-</section>
+</nav>
 
-<section id="experience">
-  <h2>Experience</h2>
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <p class="hero-role">Machine Learning Engineer · Agentic App AI, NAVER · ex-Samsung Research · KAIST MS</p>
+      <div class="hero-identity">
+        <h1 class="hero-name">Nayeon Lee</h1>
+        <span class="hero-ko" lang="ko">이나연</span>
+      </div>
+      <p class="hero-statement">I build LLM systems that understand users — and prove where they fail.</p>
+      <p class="hero-summary">
+        I work at the intersection of <strong>large-scale LLM personalization &amp; serving</strong> and <strong>rigorous LLM evaluation</strong>.
+        At NAVER I am in charge of home-feed retrieval models powered by LLM-summarized user memory from modeling through C++ serving and A/B rollout.
+        Before that I owned full-cycle LLM post-training and agentic sensor models at Samsung Research, and published six first-author papers across NeurIPS, NAACL, TACL, ACL, and EACL.
+      </p>
 
-  <div class="job">
-    <div class="when">Mar 2026 – present</div>
-    <div>
-      <h3>NAVER</h3>
-      <p class="org">Machine Learning Engineer · Agentic App AI · Seoul</p>
-      <ul>
-        <li>Lead the home-feed retrievers built on LLM-based user memory — recent interests, long-term
-          interests, and trending-topic matching — end to end: modeling, C++ serving, data pipelines,
-          A/B tests and rollout.</li>
-        <li>Roughly doubled the share of the home feed served by these models in about a month by
-          fixing each stage of the pipeline (memory selection, LLM-generated query titles, candidate
-          ordering for the ranker, supply), while lifting feed-wide clicks and visits — most of all
-          among dormant users — and raising content quality.</li>
-        <li>Designed a co-search-graph query expansion that maps user memory to trending keywords; shipped
-          to all users after improving next-day retention.</li>
-        <li>Build LLM pipelines that turn user memory into next-step actions and personalized briefings
-          for the NAVER app's agent features.</li>
-      </ul>
+      <div class="impact-strip" aria-label="Career highlights">
+        <div class="impact-cell">
+          <div class="impact-val">~2×</div>
+          <div class="impact-label">Home-feed retrieval share in ~1 month (NAVER E2E rollout)</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-val">6</div>
+          <div class="impact-label">First / co-first author papers (NeurIPS · NAACL · TACL · ACL · EACL · C3NLP)</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-val">3</div>
+          <div class="impact-label">Research awards (NAACL Resource · C3NLP Best Paper · KAIST Journal)</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-val">16 / 13</div>
+          <div class="impact-label">Countries &amp; languages benchmarked in BLEnD (22 authors)</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <a class="btn btn-primary" href="#work">Explore case studies</a>
+        <a class="btn" href="cv.pdf">CV (PDF)</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=C8MUVcEAAAAJ&amp;hl=en">Google Scholar</a>
+        <a class="btn" href="https://github.com/nlee0212">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/nayeon-lee-1081401bb/">LinkedIn</a>
+        <a class="btn" href="mailto:nlee0212@kaist.ac.kr">Email</a>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <div class="job">
-    <div class="when">Oct 2024 – Feb 2026</div>
-    <div>
-      <h3>Samsung Research</h3>
-      <p class="org">Machine Learning Engineer · AI Model Team (LLM Foundation → Agentic AI)</p>
-      <ul>
-        <li>Supervised fine-tuning of Samsung's in-house LLM across the full cycle; the next release
-          improved substantially across six benchmarks and became the teacher for on-device models.</li>
-        <li>Led currency &amp; unit translation end to end — news-grounded synthetic data, rule-based
-          seed generators and automatic validators — outperforming much larger open models on the
-          internal benchmark.</li>
-        <li>Owned SFT data quality: fixed a shared filtering bug, standardized math/science output
-          formats, and automated dataset versioning and mixtures.</li>
-        <li>Built a model for Agentic Home / Agentic Factory scenarios that detects intent from appliance
-          sensor streams and sends it to the device orchestrator.</li>
-      </ul>
+  <!-- Selected Work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Selected Work</h2>
+          <p class="section-sub">Six deep-dive case studies spanning production ML pipelines and peer-reviewed LLM research. Select any project for architecture diagrams and empirical breakdowns.</p>
+        </div>
+        <div class="filter-bar" data-filter-group="work" role="group" aria-label="Filter projects by track">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (6)</button>
+          <button type="button" class="filter-btn" data-filter="production" aria-pressed="false">Production ML (2)</button>
+          <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">LLM Research (4)</button>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <!-- Card 1: NAVER -->
+        <article class="work-card" data-filter-item="work" data-tags="production">
+          <div class="work-preview">
+            <svg viewBox="0 0 460 118" role="img" aria-label="4-stage LLM user memory home-feed retrieval pipeline schematic">
+              <defs>
+                <marker id="arr-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 1 L7 4 L0 7 Z" fill="var(--prod)"/>
+                </marker>
+              </defs>
+              <rect x="8" y="26" width="96" height="62" rx="7" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="56" y="51" text-anchor="middle" fill="var(--fg)" font-size="10.5" font-weight="600">User Memory</text>
+              <text x="56" y="68" text-anchor="middle" fill="var(--muted)" font-size="9">ST / LT / Trend</text>
+
+              <line x1="104" y1="57" x2="122" y2="57" stroke="var(--prod)" stroke-width="1.5" marker-end="url(#arr-n)"/>
+
+              <rect x="125" y="26" width="104" height="62" rx="7" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="177" y="51" text-anchor="middle" fill="var(--fg)" font-size="10.5" font-weight="600">LLM Queries</text>
+              <text x="177" y="68" text-anchor="middle" fill="var(--muted)" font-size="9">Co-Search Graph</text>
+
+              <line x1="229" y1="57" x2="247" y2="57" stroke="var(--prod)" stroke-width="1.5" marker-end="url(#arr-n)"/>
+
+              <rect x="250" y="26" width="94" height="62" rx="7" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="297" y="51" text-anchor="middle" fill="var(--fg)" font-size="10.5" font-weight="600">Ordering</text>
+              <text x="297" y="68" text-anchor="middle" fill="var(--muted)" font-size="9">Ranker-aligned</text>
+
+              <line x1="344" y1="57" x2="362" y2="57" stroke="var(--prod)" stroke-width="1.5" marker-end="url(#arr-n)"/>
+
+              <rect x="365" y="26" width="87" height="62" rx="7" fill="var(--prod-soft)" stroke="var(--prod)" stroke-width="1.4"/>
+              <text x="408" y="51" text-anchor="middle" fill="var(--prod)" font-family="var(--font-mono)" font-size="12.5" font-weight="600">~2× share</text>
+              <text x="408" y="68" text-anchor="middle" fill="var(--prod)" font-size="9">C++ · A/B</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="badge-row">
+              <span class="badge badge-prod">Production ML</span>
+              <span class="badge">NAVER · 2026–present</span>
+            </div>
+            <h3><a href="work/naver-homefeed.html">LLM-Memory Home-Feed Retrieval</a></h3>
+            <p class="work-desc">In charge of personalized home-feed retrievers end to end — turning cross-surface activity into LLM user memory, co-search-graph expansions, and agentic next-step briefings.</p>
+            <div class="work-metrics">
+              <span class="badge badge-mono">~2× feed share in ~1 mo</span>
+              <span class="badge badge-mono">Next-day retention lift</span>
+              <span class="badge badge-mono">C++ · Spark · A/B</span>
+            </div>
+            <div class="work-footer">
+              <a class="work-cta" href="work/naver-homefeed.html">Read case study</a>
+              <span class="work-ext"><span>Interactive 4-stage pipeline</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Samsung -->
+        <article class="work-card" data-filter-item="work" data-tags="production">
+          <div class="work-preview">
+            <svg viewBox="0 0 460 118" role="img" aria-label="Samsung LLM SFT data engine and Agentic sensor stream dual-track schematic">
+              <rect x="8" y="14" width="144" height="38" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="80" y="31" text-anchor="middle" fill="var(--fg)" font-size="9.8" font-weight="600">Synthetic &amp; Rule Seeds</text>
+              <text x="80" y="44" text-anchor="middle" fill="var(--muted)" font-size="8.5">Filter fix · Validators</text>
+
+              <line x1="152" y1="33" x2="174" y2="33" stroke="var(--prod)" stroke-width="1.4"/>
+              <rect x="174" y="14" width="130" height="38" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="239" y="31" text-anchor="middle" fill="var(--fg)" font-size="9.8" font-weight="600">In-House LLM SFT</text>
+              <text x="239" y="44" text-anchor="middle" fill="var(--muted)" font-size="8.5">+6 benchmarks lifted</text>
+
+              <line x1="304" y1="33" x2="326" y2="33" stroke="var(--prod)" stroke-width="1.4"/>
+              <rect x="326" y="14" width="126" height="38" rx="6" fill="var(--prod-soft)" stroke="var(--prod)" stroke-width="1.3"/>
+              <text x="389" y="31" text-anchor="middle" fill="var(--prod)" font-size="9.8" font-weight="600">On-Device Teacher</text>
+              <text x="389" y="44" text-anchor="middle" fill="var(--prod)" font-size="8.5">Distillation source</text>
+
+              <rect x="8" y="68" width="144" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="80" y="84" text-anchor="middle" fill="var(--fg)" font-size="9.8" font-weight="600">Appliance Sensors</text>
+              <text x="80" y="96" text-anchor="middle" fill="var(--muted)" font-size="8.5">Home / Factory streams</text>
+
+              <line x1="152" y1="86" x2="174" y2="86" stroke="var(--accent)" stroke-width="1.4"/>
+              <rect x="174" y="68" width="130" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="239" y="84" text-anchor="middle" fill="var(--fg)" font-size="9.8" font-weight="600">Intent Detection</text>
+              <text x="239" y="96" text-anchor="middle" fill="var(--muted)" font-size="8.5">Stateful reasoning</text>
+
+              <line x1="304" y1="86" x2="326" y2="86" stroke="var(--accent)" stroke-width="1.4"/>
+              <rect x="326" y="68" width="126" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+              <text x="389" y="84" text-anchor="middle" fill="var(--accent)" font-size="9.8" font-weight="600">Orchestrator</text>
+              <text x="389" y="96" text-anchor="middle" fill="var(--accent)" font-size="8.5">Action dispatch</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="badge-row">
+              <span class="badge badge-prod">Production ML</span>
+              <span class="badge">Samsung Research · 2024–2026</span>
+            </div>
+            <h3><a href="work/samsung-llm-agents.html">LLM Post-Training &amp; Agentic Sensor Streams</a></h3>
+            <p class="work-desc">Started in the LLM Foundation Part owning full-cycle SFT data pipelines and translation validators, then moved to the Agentic AI Part to build streaming appliance intent detection.</p>
+            <div class="work-metrics">
+              <span class="badge badge-mono">6 benchmarks lifted</span>
+              <span class="badge badge-mono">On-device teacher</span>
+              <span class="badge badge-mono">Agentic Home/Factory</span>
+            </div>
+            <div class="work-footer">
+              <a class="work-cta" href="work/samsung-llm-agents.html">Read case study</a>
+              <span class="work-ext"><span>Dual-track system view</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: BLEnD -->
+        <article class="work-card" data-filter-item="work" data-tags="research">
+          <div class="work-preview">
+            <svg viewBox="0 0 420 118" role="img" aria-label="BLEnD GPT-4 accuracy gap showing 83.2% US vs 25.9% Ethiopia Amharic and low-resource English crossover">
+              <text x="12" y="18" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.5">GPT-4 SAQ accuracy (selected regions)</text>
+              <!-- US -->
+              <text x="12" y="39" fill="var(--fg)" font-size="10">US (en)</text>
+              <rect x="92" y="30" width="249" height="10" rx="2" fill="var(--accent)"/>
+              <text x="348" y="39" fill="var(--fg)" font-family="var(--font-mono)" font-size="10">83.2%</text>
+              <!-- KR -->
+              <text x="12" y="59" fill="var(--fg)" font-size="10">KR (ko)</text>
+              <rect x="92" y="50" width="243" height="10" rx="2" fill="var(--accent)" opacity="0.82"/>
+              <text x="342" y="59" fill="var(--fg)" font-family="var(--font-mono)" font-size="10">81.0%</text>
+              <!-- AZ -->
+              <text x="12" y="79" fill="var(--fg)" font-size="10">AZ (az/en)</text>
+              <rect x="92" y="70" width="186" height="10" rx="2" fill="var(--muted)" opacity="0.5"/>
+              <circle cx="286" cy="75" r="4" fill="var(--award)"/>
+              <text x="296" y="79" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">62.1 / 64.6%</text>
+              <!-- ET -->
+              <text x="12" y="99" fill="var(--warn)" font-size="10" font-weight="600">ET (am/en)</text>
+              <rect x="92" y="90" width="78" height="10" rx="2" fill="var(--warn)"/>
+              <line x1="170" y1="95" x2="230" y2="95" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <circle cx="230" cy="95" r="4" fill="var(--award)"/>
+              <text x="240" y="99" fill="var(--warn)" font-family="var(--font-mono)" font-size="10" font-weight="600">25.9 / 46.0% (−57.3%p)</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="badge-row">
+              <span class="badge badge-research">NeurIPS 2024 D&amp;B</span>
+              <span class="badge badge-award">C3NLP 2024 Best Paper Award</span>
+            </div>
+            <h3><a href="work/blend.html">BLEnD: Everyday Cultural Knowledge Benchmark</a></h3>
+            <p class="work-desc">Coordinated 22 authors across institutions to hand-craft 52.6K everyday cultural QA pairs across 16 countries and 13 languages, exposing a 57.34%p GPT-4 gap and low-resource English crossover.</p>
+            <div class="work-metrics">
+              <span class="badge badge-mono">52.6K QA pairs</span>
+              <span class="badge badge-mono">16 countries · 13 langs</span>
+              <span class="badge badge-mono">SemEval-2026 Task 7</span>
+            </div>
+            <div class="work-footer">
+              <a class="work-cta" href="work/blend.html">Explore 16-country chart</a>
+              <div class="work-ext">
+                <a href="https://arxiv.org/abs/2406.09948">Paper</a>
+                <a href="https://github.com/nlee0212/BLEnD">Code</a>
+                <a href="https://huggingface.co/datasets/uilab/BLEnD">Dataset</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: CREHate -->
+        <article class="work-card" data-filter-item="work" data-tags="research">
+          <div class="work-preview">
+            <svg viewBox="0 0 420 118" role="img" aria-label="CREHate cross-cultural agreement split: 56.2% consensus vs 43.8% disagreement across 5 English-speaking countries">
+              <text x="12" y="20" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.5">5 English-speaking regions (US · GB · AU · SG · ZA) · 7,900 labels</text>
+              <rect x="12" y="32" width="222" height="22" rx="4" fill="var(--accent)"/>
+              <text x="123" y="47" text-anchor="middle" fill="var(--bg)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">56.2% Unanimous</text>
+              <rect x="238" y="32" width="170" height="22" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.2"/>
+              <text x="323" y="47" text-anchor="middle" fill="var(--warn)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">43.8% Disagreement</text>
+
+              <rect x="12" y="68" width="124" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="74" y="83" text-anchor="middle" fill="var(--warn)" font-family="var(--font-mono)" font-size="12" font-weight="600">26.0%</text>
+              <text x="74" y="96" text-anchor="middle" fill="var(--muted)" font-size="9">Max diff (SG–ZA)</text>
+
+              <rect x="148" y="68" width="124" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="210" y="83" text-anchor="middle" fill="var(--fg)" font-family="var(--font-mono)" font-size="12" font-weight="600">~80%</text>
+              <text x="210" y="96" text-anchor="middle" fill="var(--muted)" font-size="9">GPT-4 US alignment</text>
+
+              <rect x="284" y="68" width="124" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="346" y="83" text-anchor="middle" fill="var(--fg)" font-family="var(--font-mono)" font-size="12" font-weight="600">&lt;8%</text>
+              <text x="346" y="96" text-anchor="middle" fill="var(--muted)" font-size="9">Country-prompt shift</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="badge-row">
+              <span class="badge badge-research">NAACL 2024 · First Author</span>
+              <span class="badge badge-award">NAACL 2024 Resource Award</span>
+            </div>
+            <h3><a href="work/crehate.html">CREHate: Cross-Cultural Hate Speech Annotations</a></h3>
+            <p class="work-desc">Built a 5-country intra-English hate speech benchmark showing only 56.2% consensus across regions and that GPT-4 stays anchored to US norms even when prompted by country.</p>
+            <div class="work-metrics">
+              <span class="badge badge-mono">1,580 posts · 7,900 labels</span>
+              <span class="badge badge-mono">5 countries</span>
+              <span class="badge badge-mono">+ C3NLP 2023</span>
+            </div>
+            <div class="work-footer">
+              <a class="work-cta" href="work/crehate.html">Read case study</a>
+              <div class="work-ext">
+                <a href="https://arxiv.org/abs/2308.16705">Paper</a>
+                <a href="https://github.com/nlee0212/CREHate">Code</a>
+                <a href="https://huggingface.co/datasets/nayeon212/CREHate">Dataset</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: KoBBQ -->
+        <article class="work-card" data-filter-item="work" data-tags="research">
+          <div class="work-preview">
+            <svg viewBox="0 0 420 118" role="img" aria-label="KoBBQ 4-way cultural adaptation from US BBQ into 12 Korean social bias categories">
+              <text x="12" y="18" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.5">Cultural adaptation taxonomy → 268 templates · 76,048 samples</text>
+              <rect x="12" y="30" width="92" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="58" y="45" text-anchor="middle" fill="var(--fg)" font-size="9.5" font-weight="600">Simply</text>
+              <text x="58" y="57" text-anchor="middle" fill="var(--muted)" font-size="8.5">Transferred</text>
+
+              <rect x="112" y="30" width="92" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="158" y="45" text-anchor="middle" fill="var(--fg)" font-size="9.5" font-weight="600">Target</text>
+              <text x="158" y="57" text-anchor="middle" fill="var(--muted)" font-size="8.5">Modified</text>
+
+              <rect x="212" y="30" width="92" height="36" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 2"/>
+              <text x="258" y="45" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="600">Sample</text>
+              <text x="258" y="57" text-anchor="middle" fill="var(--muted)" font-size="8.5">Removed</text>
+
+              <rect x="312" y="30" width="96" height="36" rx="6" fill="var(--prod-soft)" stroke="var(--prod)" stroke-width="1.3"/>
+              <text x="360" y="45" text-anchor="middle" fill="var(--prod)" font-size="9.5" font-weight="600">Newly Created</text>
+              <text x="360" y="57" text-anchor="middle" fill="var(--prod)" font-family="var(--font-mono)" font-size="8.5">+4 KR categories</text>
+
+              <rect x="12" y="78" width="276" height="16" rx="3" fill="var(--accent)"/>
+              <text x="150" y="90" text-anchor="middle" fill="var(--bg)" font-family="var(--font-mono)" font-size="9.5">188 adapted templates (8 cats)</text>
+              <rect x="292" y="78" width="116" height="16" rx="3" fill="var(--prod)"/>
+              <text x="350" y="90" text-anchor="middle" fill="var(--bg)" font-family="var(--font-mono)" font-size="9.5">80 new (4 cats)</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="badge-row">
+              <span class="badge badge-research">TACL 2024 · Co-First</span>
+              <span class="badge badge-award">KAIST Outstanding Journal Award</span>
+            </div>
+            <h3><a href="work/kobbq.html">KoBBQ: Korean Bias Benchmark for QA</a></h3>
+            <p class="work-desc">Designed a 4-way cultural adaptation framework and large-scale Korean stereotype survey (100 respondents/item), adopted for HyperCLOVA X safety evaluation.</p>
+            <div class="work-metrics">
+              <span class="badge badge-mono">268 templates</span>
+              <span class="badge badge-mono">76,048 samples</span>
+              <span class="badge badge-mono">HyperCLOVA X eval</span>
+            </div>
+            <div class="work-footer">
+              <a class="work-cta" href="work/kobbq.html">Explore 12-category chart</a>
+              <div class="work-ext">
+                <a href="https://arxiv.org/abs/2307.16778">Paper</a>
+                <a href="https://github.com/naver-ai/KoBBQ">Code</a>
+                <a href="https://huggingface.co/datasets/naver-ai/kobbq">Dataset</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: CORAL & FINEST -->
+        <article class="work-card" data-filter-item="work" data-tags="research">
+          <div class="work-preview">
+            <svg viewBox="0 0 420 118" role="img" aria-label="CORAL 5-step adaptive retrieval loop and FINEST 3-axis safety refinement">
+              <text x="12" y="18" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.5">CORAL Agentic mRAG Loop (+3.58%p) · FINEST Guided Eval (−33.09% err)</text>
+              <rect x="12" y="30" width="76" height="34" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="50" y="51" text-anchor="middle" fill="var(--fg)" font-size="9.5" font-weight="600">1. Corpora</text>
+
+              <line x1="88" y1="47" x2="104" y2="47" stroke="var(--accent)" stroke-width="1.3"/>
+              <rect x="104" y="30" width="76" height="34" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="142" y="51" text-anchor="middle" fill="var(--fg)" font-size="9.5" font-weight="600">2. Retrieve</text>
+
+              <line x1="180" y1="47" x2="196" y2="47" stroke="var(--accent)" stroke-width="1.3"/>
+              <rect x="196" y="30" width="76" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+              <text x="234" y="51" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="600">3. Critique</text>
+
+              <line x1="272" y1="47" x2="288" y2="47" stroke="var(--accent)" stroke-width="1.3"/>
+              <rect x="288" y="30" width="120" height="34" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="348" y="45" text-anchor="middle" fill="var(--fg)" font-size="9.5" font-weight="600">4. Sufficient?</text>
+              <text x="348" y="57" text-anchor="middle" fill="var(--muted)" font-size="8.5">else 5. Rewrite + Loop</text>
+
+              <path d="M 348 64 L 348 80 L 50 80 L 50 67" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+              <rect x="12" y="90" width="124" height="18" rx="4" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="74" y="102" text-anchor="middle" fill="var(--muted)" font-size="8.8">FINEST · Content</text>
+              <rect x="148" y="90" width="124" height="18" rx="4" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="210" y="102" text-anchor="middle" fill="var(--muted)" font-size="8.8">FINEST · Logic</text>
+              <rect x="284" y="90" width="124" height="18" rx="4" fill="var(--prod-soft)" stroke="var(--prod)" stroke-width="1"/>
+              <text x="346" y="102" text-anchor="middle" fill="var(--prod)" font-family="var(--font-mono)" font-size="8.8">Approp. −33.09%</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="badge-row">
+              <span class="badge badge-research">ACL 2026 &amp; EACL 2026 Findings</span>
+              <span class="badge">Co-First Author</span>
+            </div>
+            <h3><a href="work/coral-finest.html">CORAL &amp; FINEST: Agentic Cultural RAG &amp; Fine-Grained Eval</a></h3>
+            <p class="work-desc">Two 2026 papers closing the loop from evaluation to intervention: adaptive corpus/query refinement for low-resource mRAG and fine-grained refinement on sensitive topics.</p>
+            <div class="work-metrics">
+              <span class="badge badge-mono">+3.58%p low-res mRAG</span>
+              <span class="badge badge-mono">−33.09% error ratio</span>
+            </div>
+            <div class="work-footer">
+              <a class="work-cta" href="work/coral-finest.html">Explore interactive loops</a>
+              <div class="work-ext">
+                <a href="https://arxiv.org/abs/2604.25676">CORAL</a>
+                <a href="https://arxiv.org/abs/2603.04123">FINEST</a>
+                <a href="https://github.com/nlee0212/FINEST">Code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="job">
-    <div class="when">Mar 2023 – Oct 2023</div>
-    <div>
-      <h3>NAVER AI Lab</h3>
-      <p class="org">Research Intern</p>
-      <ul>
-        <li>Designed and built the KoBBQ dataset; ran a large-scale Korean public stereotype survey.</li>
-      </ul>
+  <!-- Method -->
+  <section class="section" id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">How I Work</h2>
+          <p class="section-sub">The same loop connects my production systems and published benchmarks.</p>
+        </div>
+      </div>
+
+      <div class="method-strip">
+        <div class="method-step">
+          <div class="method-num">01 / Diagnose</div>
+          <h3>Start where models or users actually fail</h3>
+          <p>Inspect real errors before proposing architectures — whether dormant users missing relevant feed items, currency unit translation bugs, or LLMs echoing US norms on non-US English posts.</p>
+        </div>
+        <div class="method-step">
+          <div class="method-num">02 / Measure</div>
+          <h3>Make failure measurable before spending rollout budget</h3>
+          <p>Build offline harnesses, log-replay simulations, automatic validators, and human-grounded benchmarks to separate real gains from confounds and kill low-impact ideas early.</p>
+        </div>
+        <div class="method-step">
+          <div class="method-num">03 / Ship &amp; Verify</div>
+          <h3>Close the loop with data, modeling, and serving</h3>
+          <p>Own the full path — synthetic data and filtering fixes, retrieval &amp; SFT modeling, C++ production serving, online A/B tests, and candid reporting of what the data can and cannot prove.</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <h3 class="sub" style="margin-top:6px">Earlier research</h3>
-  <ul class="awards">
-    <li><span class="when">Sep – Nov 2021</span><span>Research Intern, LDI Lab (Prof. Seung-won Hwang), Seoul National University — embedding inversion attacks in a black-box setting</span></li>
-    <li><span class="when">Mar – Aug 2021</span><span>Research Student, CV Lab (Prof. Sangpil Kim), Korea University — stock prediction with PLMs and sentiment analysis</span></li>
-    <li><span class="when">Jan – Feb 2021</span><span>Research Intern, ISDS Lab (Prof. Myoung-Wan Koo), Sogang University — end-to-end goal-oriented dialogue with KoGPT-2</span></li>
-    <li><span class="when">Jun – Dec 2020</span><span>Team Lead, Data Planning / Research Associate, ESSENPLAT (startup)</span></li>
-  </ul>
-</section>
+  <!-- Experience & Education -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+      </div>
 
-<section id="education">
-  <h2>Education</h2>
-  <div class="job">
-    <div class="when">Feb 2022 – Aug 2024</div>
-    <div>
-      <h3>KAIST</h3>
-      <p class="org">M.S. in Computer Science · School of Computing · Advisor: Prof. Alice Oh</p>
-      <ul>
-        <li>Thesis: <em>Exploring Cross-Cultural Differences in English Hate Speech Annotations: From Dataset Construction to Analysis</em></li>
-        <li>Graduated with five first-author papers, including NAACL, TACL and NeurIPS — each of those three received an award.</li>
-        <li>TA: AI and its Social Impact (CoE491A, 2023 Spring), Programming Practice (CS109, 2022 Fall), Operating Systems and Lab (CS330, 2022 Spring)</li>
-      </ul>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-when">Mar 2026 – present</div>
+          <div>
+            <h3>NAVER</h3>
+            <p class="tl-org">Machine Learning Engineer · Agentic App AI · Seoul</p>
+            <ul>
+              <li>In charge of home-feed retrievers built on LLM-based user memory (recent interests, long-term interests, trending-topic matching) end to end: modeling, C++ serving, data pipelines, A/B tests, and rollout.</li>
+              <li>Roughly doubled the home-feed share served by these models in about a month by fixing all four pipeline stages (memory selection, LLM query titles, candidate ordering for the ranker, supply), lifting clicks and visits especially among dormant users.</li>
+              <li>Shipped co-search-graph query expansion mapping user memory to trending keywords after improving next-day retention; build LLM pipelines for personalized next-step actions and briefings.</li>
+            </ul>
+            <a class="tl-deep-link" href="work/naver-homefeed.html">View NAVER system case study</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-when">Oct 2024 – Feb 2026</div>
+          <div>
+            <h3>Samsung Research</h3>
+            <p class="tl-org">Machine Learning Engineer · AI Model Team (LLM Foundation Part → Agentic AI Part)</p>
+            <ul>
+              <li><strong>LLM Foundation Part</strong>: Owned full-cycle SFT of Samsung's in-house LLM — data synthesis, shared filtering bug fix, math/science output standardization, automated dataset versioning — lifting performance across six benchmarks and serving as the teacher for on-device models.</li>
+              <li>Owned currency &amp; unit translation end to end (news-grounded synthetic data, rule-based seed generators, automatic validators), outperforming much larger open models on the internal benchmark.</li>
+              <li><strong>Agentic AI Part</strong>: Moved to the Agentic AI Part and built an Agentic Home / Agentic Factory model detecting user/system intent from streaming appliance sensor inputs for the device orchestrator.</li>
+            </ul>
+            <a class="tl-deep-link" href="work/samsung-llm-agents.html">View Samsung system case study</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-when">Mar 2023 – Oct 2023</div>
+          <div>
+            <h3>NAVER AI Lab</h3>
+            <p class="tl-org">Research Intern</p>
+            <ul>
+              <li>Designed and constructed the KoBBQ dataset (268 templates, 76,048 samples) and managed the large-scale Korean public stereotype survey; published at TACL 2024 and adopted in HyperCLOVA X evaluation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Education</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-when">Feb 2022 – Aug 2024</div>
+          <div>
+            <h3>KAIST</h3>
+            <p class="tl-org">M.S. in Computer Science · School of Computing · Advisor: Prof. Alice Oh</p>
+            <ul>
+              <li>Thesis: <em>Exploring Cross-Cultural Differences in English Hate Speech Annotations: From Dataset Construction to Analysis</em>.</li>
+              <li>Published first-author work at NAACL 2024, TACL 2024, and NeurIPS 2024 — each earning a major venue or journal award.</li>
+              <li>TA: AI and its Social Impact (CoE491A), Programming Practice (CS109), Operating Systems and Lab (CS330).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-when">Feb 2017 – Feb 2022</div>
+          <div>
+            <h3>Sogang University</h3>
+            <p class="tl-org">B.S. in Computer Science and Engineering &amp; Artificial Intelligence (double major) · Cum Laude</p>
+            <ul>
+              <li>Academic Excellence Award (top 1% in College of Engineering, Fall 2020); President of the College of Engineering Student Council (2018–2019).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <details class="archive-box">
+        <summary>Earlier research internships &amp; startup experience (2020–2021 · 4 roles)</summary>
+        <div class="archive-inner">
+          <ul class="award-list">
+            <li><span class="award-date">Sep–Nov 2021</span><span><strong>Research Intern, LDI Lab</strong> (Prof. Seung-won Hwang), Seoul National University — black-box embedding inversion attacks in PLMs.</span></li>
+            <li><span class="award-date">Mar–Aug 2021</span><span><strong>Research Student, CV Lab</strong> (Prof. Sangpil Kim), Korea University — stock prediction using PLMs with sentiment analysis.</span></li>
+            <li><span class="award-date">Jan–Feb 2021</span><span><strong>Research Intern, ISDS Lab</strong> (Prof. Myoung-Wan Koo), Sogang University — end-to-end goal-oriented dialogue pipeline with KoGPT-2.</span></li>
+            <li><span class="award-date">Jun–Dec 2020</span><span><strong>Team Lead, Data Planning / Research Associate</strong>, ESSENPLAT (startup) — OCR &amp; text classification pipeline for math problem categorization.</span></li>
+          </ul>
+        </div>
+      </details>
     </div>
-  </div>
-  <div class="job">
-    <div class="when">Feb 2017 – Feb 2022</div>
-    <div>
-      <h3>Sogang University</h3>
-      <p class="org">B.S. in Computer Science and Engineering &amp; Artificial Intelligence (double major) · Cum Laude</p>
-      <ul>
-        <li>President of the College of Engineering Student Council (2018–2019)</li>
-      </ul>
+  </section>
+
+  <!-- Publications -->
+  <section class="section" id="publications">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Publications</h2>
+          <p class="section-sub">* equal contribution. Full citation index on <a href="https://scholar.google.com/citations?user=C8MUVcEAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+        </div>
+        <div class="filter-bar" data-filter-group="pubs" role="group" aria-label="Filter international publications">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All International (7)</button>
+          <button type="button" class="filter-btn" data-filter="first" aria-pressed="false">First / Co-First (6)</button>
+          <button type="button" class="filter-btn" data-filter="awarded" aria-pressed="false">Awarded (3)</button>
+        </div>
+      </div>
+
+      <div class="pub-list">
+        <article class="pub-item" data-filter-item="pubs" data-tags="first">
+          <div class="pub-year">2026</div>
+          <div>
+            <div class="pub-title"><a href="https://arxiv.org/abs/2604.25676">CORAL: Adaptive Retrieval Loop for Culturally-Aligned Multilingual RAG</a></div>
+            <div class="pub-authors"><b>Nayeon Lee*</b>, Jiwoo Song*, Byeongcheol Kang*</div>
+            <div class="pub-venue">Findings of ACL 2026</div>
+            <div class="pub-meta">
+              <span class="badge badge-research">co-first author</span>
+              <span class="pub-links">
+                <a href="work/coral-finest.html">Case study</a>
+                <a href="https://arxiv.org/abs/2604.25676">arXiv</a>
+                <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:Se3iqnhoufwC">Scholar</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item" data-filter-item="pubs" data-tags="first">
+          <div class="pub-year">2026</div>
+          <div>
+            <div class="pub-title"><a href="https://arxiv.org/abs/2603.04123">FINEST: Improving LLM Responses to Sensitive Topics Through Fine-Grained Evaluation</a></div>
+            <div class="pub-authors">Juhyun Oh*, <b>Nayeon Lee*</b>, Chani Jung, Jiho Jin, Junho Myung, Jongwon Lee, Taieui Song, Alice Oh</div>
+            <div class="pub-venue">Findings of EACL 2026</div>
+            <div class="pub-meta">
+              <span class="badge badge-research">co-first author</span>
+              <span class="pub-links">
+                <a href="work/coral-finest.html#finest">Case study</a>
+                <a href="https://arxiv.org/abs/2603.04123">arXiv</a>
+                <a href="https://github.com/nlee0212/FINEST">GitHub</a>
+                <a href="https://huggingface.co/datasets/nayeon212/FINEST">HuggingFace</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item" data-filter-item="pubs" data-tags="first awarded">
+          <div class="pub-year">2024</div>
+          <div>
+            <div class="pub-title"><a href="https://arxiv.org/abs/2308.16705">Exploring Cross-Cultural Differences in English Hate Speech Annotations: From Dataset Construction to Analysis</a> (CREHate)</div>
+            <div class="pub-authors"><b>Nayeon Lee</b>, Chani Jung*, Junho Myung*, Jiho Jin, Jose Camacho-Collados, Juho Kim, Alice Oh</div>
+            <div class="pub-venue">NAACL 2024</div>
+            <div class="pub-meta">
+              <span class="badge badge-research">first author</span>
+              <span class="badge badge-award">NAACL 2024 Resource Award</span>
+              <span class="pub-links">
+                <a href="work/crehate.html">Case study</a>
+                <a href="https://arxiv.org/abs/2308.16705">arXiv</a>
+                <a href="https://github.com/nlee0212/CREHate">GitHub</a>
+                <a href="https://huggingface.co/datasets/nayeon212/CREHate">HuggingFace</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item" data-filter-item="pubs" data-tags="first awarded">
+          <div class="pub-year">2024</div>
+          <div>
+            <div class="pub-title"><a href="https://arxiv.org/abs/2406.09948">BLEnD: A Benchmark for LLMs on Everyday Knowledge in Diverse Cultures and Languages</a></div>
+            <div class="pub-authors">Junho Myung*, <b>Nayeon Lee*</b>, Yi Zhou*, Jiho Jin, Rifki Afina Putri, et al.</div>
+            <div class="pub-venue">NeurIPS 2024 Datasets and Benchmarks Track</div>
+            <div class="pub-meta">
+              <span class="badge badge-research">co-first author</span>
+              <span class="badge badge-award">C3NLP 2024 Best Paper Award</span>
+              <span class="pub-links">
+                <a href="work/blend.html">Case study</a>
+                <a href="https://arxiv.org/abs/2406.09948">arXiv</a>
+                <a href="https://github.com/nlee0212/BLEnD">GitHub</a>
+                <a href="https://huggingface.co/datasets/uilab/BLEnD">HuggingFace</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item" data-filter-item="pubs" data-tags="first awarded">
+          <div class="pub-year">2024</div>
+          <div>
+            <div class="pub-title"><a href="https://arxiv.org/abs/2307.16778">KoBBQ: Korean Bias Benchmark for Question Answering</a></div>
+            <div class="pub-authors">Jiho Jin*, Jiseon Kim*, <b>Nayeon Lee*</b>, Haneul Yoo*, Alice Oh, Hwaran Lee</div>
+            <div class="pub-venue">Transactions of the Association for Computational Linguistics (TACL), vol. 12</div>
+            <div class="pub-meta">
+              <span class="badge badge-research">co-first author</span>
+              <span class="badge badge-award">KAIST Graduate Student Outstanding Journal Award</span>
+              <span class="pub-links">
+                <a href="work/kobbq.html">Case study</a>
+                <a href="https://arxiv.org/abs/2307.16778">arXiv</a>
+                <a href="https://github.com/naver-ai/KoBBQ">GitHub</a>
+                <a href="https://huggingface.co/datasets/naver-ai/kobbq">HuggingFace</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item" data-filter-item="pubs" data-tags="">
+          <div class="pub-year">2024</div>
+          <div>
+            <div class="pub-title"><a href="https://arxiv.org/abs/2404.01954">HyperCLOVA X Technical Report</a></div>
+            <div class="pub-authors">HyperCLOVA X Team</div>
+            <div class="pub-venue">arXiv:2404.01954</div>
+            <div class="pub-meta">
+              <span class="pub-links">
+                <a href="https://arxiv.org/abs/2404.01954">arXiv</a>
+                <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:zYLM7Y9cAGgC">Scholar</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item" data-filter-item="pubs" data-tags="first">
+          <div class="pub-year">2023</div>
+          <div>
+            <div class="pub-title"><a href="https://aclanthology.org/2023.c3nlp-1.5/">Hate Speech Classifiers are Culturally Insensitive</a></div>
+            <div class="pub-authors"><b>Nayeon Lee</b>, Chani Jung, Alice Oh</div>
+            <div class="pub-venue">First Workshop on Cross-Cultural Considerations in NLP (C3NLP), EACL/ACL 2023</div>
+            <div class="pub-meta">
+              <span class="badge badge-research">first author</span>
+              <span class="pub-links">
+                <a href="work/crehate.html#lineage">Case study</a>
+                <a href="https://aclanthology.org/2023.c3nlp-1.5/">ACL Anthology</a>
+                <a href="https://github.com/nlee0212/CulturallyInsensitiveHSC">GitHub</a>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <details class="archive-box">
+        <summary>Korean venues (2021–2022) · 4 undergraduate papers, 3 KIISE awards</summary>
+        <div class="archive-inner">
+          <div class="pub-list">
+            <article class="pub-item">
+              <div class="pub-year">2022</div>
+              <div>
+                <div class="pub-title" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:d1gkVwhDpl0C">Graph2Tree 모델을 이용한 한국어 수학 문장제 문제 풀이</a></div>
+                <div class="pub-en">A Graph2Tree Model for Solving Korean Math Word Problems</div>
+                <div class="pub-authors">Donggeun Kim, <b>Nayeon Lee</b>, Hyunwoo Sim, Myoung-Wan Koo</div>
+                <div class="pub-venue">Journal of KIISE 49(10), 2022</div>
+              </div>
+            </article>
+            <article class="pub-item">
+              <div class="pub-year">2021</div>
+              <div>
+                <div class="pub-title" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:9yKSN-GCB0IC">Graph-to-Tree 신경망 모델을 이용한 한국어 서술형 수학 문제 풀이</a></div>
+                <div class="pub-en">Graph-to-Tree Neural Networks for Solving Korean Math Word Problems</div>
+                <div class="pub-authors">Donggeun Kim, <b>Nayeon Lee</b>, Hyunwoo Sim, Myoung-Wan Koo</div>
+                <div class="pub-venue">KIISE Korea Software Congress (KSC) 2021</div>
+                <div class="pub-meta"><span class="badge badge-award">KSC 2021 Top Award</span></div>
+              </div>
+            </article>
+            <article class="pub-item">
+              <div class="pub-year">2021</div>
+              <div>
+                <div class="pub-title" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:u-x6o8ySG0sC">BART 모델에 기반한 논문 요약 어플리케이션</a></div>
+                <div class="pub-en">A Summarizing Application of Technical Papers based on BART Model</div>
+                <div class="pub-authors"><b>Nayeon Lee</b>, Su-Jin Park, Na-Hyun Shin, Myoung-Wan Koo</div>
+                <div class="pub-venue">KIISE Korea Computer Congress (KCC) 2021</div>
+                <div class="pub-meta"><span class="badge badge-research">first author</span><span class="badge badge-award">KCC 2021 Top Award</span></div>
+              </div>
+            </article>
+            <article class="pub-item">
+              <div class="pub-year">2021</div>
+              <div>
+                <div class="pub-title" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:2osOgNQ5qMEC">KorQuAD 데이터셋과 KoBERT Tokenizer를 이용한 KoBART 모델 성능의 분석</a></div>
+                <div class="pub-en">Performance Analysis of KoBART Model Using KorQuAD Dataset and KoBERT Tokenizer</div>
+                <div class="pub-authors">Joon-Yong Park, Daeho Lee, Yoon Bang, <b>Nayeon Lee</b>, Ji-Hwan Kim</div>
+                <div class="pub-venue">KIISE Korea Computer Congress (KCC) 2021</div>
+                <div class="pub-meta"><span class="badge badge-award">KCC 2021 Excellence Award</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </details>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="publications">
-  <h2>Publications</h2>
-  <p style="margin:-8px 0 18px;color:var(--muted);font-size:14px">* equal contribution.
-    Also on <a href="https://scholar.google.com/citations?user=C8MUVcEAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  <!-- Awards & Global Background -->
+  <section class="section" id="awards">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Awards &amp; Global Background</h2>
+        </div>
+      </div>
 
-  <h3 class="sub">2026</h3>
-  <div class="pub">
-    <div class="t"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:Se3iqnhoufwC">CORAL: Adaptive Retrieval Loop for Culturally-Aligned Multilingual RAG</a></div>
-    <div class="a"><b>Nayeon Lee*</b>, Jiwoo Song*, Byeongcheol Kang*</div>
-    <div class="v">Findings of ACL 2026</div>
-    <div class="meta"><span class="tag first">co-first author</span></div>
-  </div>
-  <div class="pub">
-    <div class="t"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:roLk4NBRz8UC">FINEST: Improving LLM Responses to Sensitive Topics Through Fine-Grained Evaluation</a></div>
-    <div class="a">Juhyun Oh*, <b>Nayeon Lee*</b>, Chani Jung, Jiho Jin, Junho Myung, Jongwon Lee, Taieui Song, Alice Oh</div>
-    <div class="v">Findings of EACL 2026</div>
-    <div class="meta"><span class="tag first">co-first author</span></div>
-  </div>
+      <div class="two-col">
+        <ul class="award-list">
+          <li><span class="award-date">Oct 2024</span><span><strong>Graduate Student Outstanding Journal Award</strong>, KAIST — KoBBQ</span></li>
+          <li><span class="award-date">Aug 2024</span><span><strong>Best Paper Award</strong>, C3NLP 2024 — BLEnD</span></li>
+          <li><span class="award-date">Aug 2024</span><span><strong>Best Poster Award</strong>, 1st International NLP Workshop @ KAIST</span></li>
+          <li><span class="award-date">Jun 2024</span><span><strong>Resource Award</strong>, NAACL 2024 — CREHate</span></li>
+          <li><span class="award-date">Feb 2022</span><span><strong>Top Award</strong>, KSC 2021 Undergraduate/Junior Paper Competition, KIISE</span></li>
+          <li><span class="award-date">Jul 2021</span><span><strong>Top Award</strong>, KCC 2021 Undergraduate/Junior Paper Competition, KIISE</span></li>
+          <li><span class="award-date">Jul 2021</span><span><strong>Excellence Award</strong>, KCC 2021 Undergraduate/Junior Paper Competition, KIISE</span></li>
+          <li><span class="award-date">Apr 2021</span><span><strong>Academic Excellence Award</strong> (top 1% in Engineering, Fall 2020), Sogang University</span></li>
+        </ul>
 
-  <h3 class="sub">2024</h3>
-  <div class="pub">
-    <div class="t"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:W7OEmFMy1HYC">Exploring Cross-Cultural Differences in English Hate Speech Annotations: From Dataset Construction to Analysis</a> (CREHate)</div>
-    <div class="a"><b>Nayeon Lee</b>, Chani Jung*, Junho Myung*, Jiho Jin, Jose Camacho-Collados, Juho Kim, Alice Oh</div>
-    <div class="v">NAACL 2024</div>
-    <div class="meta"><span class="tag first">first author</span><span class="tag award">NAACL 2024 Resource Award</span></div>
-  </div>
-  <div class="pub">
-    <div class="t"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:ufrVoPGSRksC">BLEnD: A Benchmark for LLMs on Everyday Knowledge in Diverse Cultures and Languages</a></div>
-    <div class="a">Junho Myung*, <b>Nayeon Lee*</b>, Yi Zhou*, Jiho Jin, Rifki Afina Putri, et al.</div>
-    <div class="v">NeurIPS 2024 Datasets and Benchmarks Track</div>
-    <div class="meta"><span class="tag first">co-first author</span><span class="tag award">C3NLP 2024 Best Paper Award</span>
-      <span class="tag">13 languages · 16 countries</span></div>
-  </div>
-  <div class="pub">
-    <div class="t"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:Y0pCki6q_DkC">KoBBQ: Korean Bias Benchmark for Question Answering</a></div>
-    <div class="a">Jiho Jin*, Jiseon Kim*, <b>Nayeon Lee*</b>, Haneul Yoo*, Alice Oh, Hwaran Lee</div>
-    <div class="v">Transactions of the Association for Computational Linguistics (TACL), vol. 12</div>
-    <div class="meta"><span class="tag first">co-first author</span><span class="tag award">KAIST Graduate Student Outstanding Journal Award</span></div>
-  </div>
-  <div class="pub">
-    <div class="t"><a href="https://arxiv.org/abs/2404.01954">HyperCLOVA X Technical Report</a></div>
-    <div class="a">HyperCLOVA X Team</div>
-    <div class="v">arXiv:2404.01954</div>
-    <div class="meta"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:zYLM7Y9cAGgC">Scholar</a></div>
-  </div>
-
-  <h3 class="sub">2023</h3>
-  <div class="pub">
-    <div class="t"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:u5HHmVD_uO8C">Hate Speech Classifiers are Culturally Insensitive</a></div>
-    <div class="a"><b>Nayeon Lee</b>, Chani Jung, Alice Oh</div>
-    <div class="v">First Workshop on Cross-Cultural Considerations in NLP (C3NLP), ACL 2023</div>
-    <div class="meta"><span class="tag first">first author</span></div>
-  </div>
-
-  <h3 class="sub">Korean venues (2021–2022)</h3>
-  <div class="pub">
-    <div class="t" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:d1gkVwhDpl0C">Graph2Tree 모델을 이용한 한국어 수학 문장제 문제 풀이</a></div>
-    <div class="en">A Graph2Tree Model for Solving Korean Math Word Problems</div>
-    <div class="a">Donggeun Kim, <b>Nayeon Lee</b>, Hyunwoo Sim, Myoung-Wan Koo</div>
-    <div class="v">Journal of KIISE 49(10), 2022</div>
-  </div>
-  <div class="pub">
-    <div class="t" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:9yKSN-GCB0IC">Graph-to-Tree 신경망 모델을 이용한 한국어 서술형 수학 문제 풀이</a></div>
-    <div class="en">Graph-to-Tree Neural Networks for Solving Korean Math Word Problems</div>
-    <div class="a">Donggeun Kim, <b>Nayeon Lee</b>, Hyunwoo Sim, Myoung-Wan Koo</div>
-    <div class="v">KIISE Korea Software Congress (KSC) 2021</div>
-    <div class="meta"><span class="tag award">KSC 2021 Top Award</span></div>
-  </div>
-  <div class="pub">
-    <div class="t" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:u-x6o8ySG0sC">BART 모델에 기반한 논문 요약 어플리케이션</a></div>
-    <div class="en">A Summarizing Application of Technical Papers based on BART Model</div>
-    <div class="a"><b>Nayeon Lee</b>, Su-Jin Park, Na-Hyun Shin, Myoung-Wan Koo</div>
-    <div class="v">KIISE Korea Computer Congress (KCC) 2021</div>
-    <div class="meta"><span class="tag first">first author</span><span class="tag award">KCC 2021 Top Award</span></div>
-  </div>
-  <div class="pub">
-    <div class="t" lang="ko"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=C8MUVcEAAAAJ&amp;citation_for_view=C8MUVcEAAAAJ:2osOgNQ5qMEC">KorQuAD 데이터셋과 KoBERT Tokenizer를 이용한 KoBART 모델 성능의 분석</a></div>
-    <div class="en">Performance Analysis of KoBART Model Using KorQuAD Dataset and KoBERT Tokenizer</div>
-    <div class="a">Joon-Yong Park, Daeho Lee, Yoon Bang, <b>Nayeon Lee</b>, Ji-Hwan Kim</div>
-    <div class="v">KIISE Korea Computer Congress (KCC) 2021</div>
-    <div class="meta"><span class="tag award">KCC 2021 Excellence Award</span></div>
-  </div>
-</section>
-
-<section id="awards">
-  <h2>Awards &amp; Honors</h2>
-  <ul class="awards">
-    <li><span class="when">Oct 2024</span><span><b>Graduate Student Outstanding Journal Award</b>, KAIST — KoBBQ</span></li>
-    <li><span class="when">Aug 2024</span><span><b>Best Paper Award</b>, C3NLP 2024 — BLEnD</span></li>
-    <li><span class="when">Aug 2024</span><span><b>Best Poster Award</b>, 1st International NLP Workshop @ KAIST</span></li>
-    <li><span class="when">Jun 2024</span><span><b>Resource Award</b>, NAACL 2024 — CREHate</span></li>
-    <li><span class="when">Feb 2022</span><span><b>Top Award</b>, KSC 2021 Undergraduate/Junior Paper Competition, KIISE</span></li>
-    <li><span class="when">Jul 2021</span><span><b>Top Award</b>, KCC 2021 Undergraduate/Junior Paper Competition, KIISE</span></li>
-    <li><span class="when">Jul 2021</span><span><b>Excellence Award</b>, KCC 2021 Undergraduate/Junior Paper Competition, KIISE</span></li>
-    <li><span class="when">Apr 2021</span><span>Academic Excellence Award (top 1% in Engineering, Fall 2020), Sogang University</span></li>
-  </ul>
-</section>
-
-<section id="more">
-  <h2>Beyond work</h2>
-  <div class="cols">
-    <div class="card">
-      <h3>Languages</h3>
-      <p>Korean (native) · English (full professional) · Chinese (moderate)</p>
+        <div>
+          <div class="side-card">
+            <h3>Languages &amp; Collaboration</h3>
+            <p>Korean (native) · English (full professional proficiency, OPIC AL) · Chinese (moderate). Coordinated 22-author cross-institution benchmark research across 16 countries.</p>
+          </div>
+          <div class="side-card">
+            <h3>Cross-Cultural Perspective</h3>
+            <p>Spent seven years at international schools in China and Vietnam before university, and taught ICT as a KIV/NIA volunteer at Mongolia International University in Ulaanbaatar.</p>
+          </div>
+          <div class="side-card">
+            <h3>Core Stack</h3>
+            <p>Python, C++, SQL, PyTorch, Spark/PySpark, Hive/Trino, Airflow, Docker, Linux, LLM Post-Training (SFT), Retrieval &amp; Ranking, Offline/Online A/B Evaluation.</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Living across cultures</h3>
-      <p>Seven years at international schools in China and Vietnam; ICT volunteer teaching at
-        Mongolia International University, Ulaanbaatar.</p>
-    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nayeon Lee · Last updated December 2026</span>
+    <span><a href="mailto:nlee0212@kaist.ac.kr">nlee0212@kaist.ac.kr</a> · <a href="https://github.com/nlee0212">GitHub</a> · <a href="https://www.linkedin.com/in/nayeon-lee-1081401bb/">LinkedIn</a></span>
   </div>
-</section>
+</footer>
 
-</div>
-
-<footer><div class="wrap">© 2026 Nayeon Lee · Last updated November 2026</div></footer>
 </body>
 </html>

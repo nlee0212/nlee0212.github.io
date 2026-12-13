@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CREHate: Cross-Cultural Hate Speech Annotations (NAACL 2024) — Nayeon Lee</title>
+<meta name="description" content="Case study: CREHate (NAACL 2024 Resource Award, sole first author) and C3NLP 2023 — quantifying cross-cultural disagreement across 5 English-speaking countries and LLM Anglocentric bias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Nayeon Lee</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Publications</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-cv" href="../cv.pdf">CV</a>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <article class="wrap">
+    <header class="case-header">
+      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <div class="badge-row">
+        <span class="badge badge-research">NAACL 2024 · Sole First Author</span>
+        <span class="badge badge-award">NAACL 2024 Resource Award</span>
+      </div>
+      <h1>CREHate: Cross-Cultural Differences in English Hate Speech</h1>
+      <p class="case-thesis">
+        Even within a single language (English), annotators across five countries reach unanimous agreement on only 56.2% of posts — while zero-shot GPT-4 stays anchored ~80% to US labels and barely shifts (&lt;8%) when prompted by country.
+      </p>
+
+      <div class="case-meta-grid">
+        <div>
+          <div class="case-meta-label">Venue &amp; Award</div>
+          <div class="case-meta-val">NAACL 2024 · Resource Award</div>
+        </div>
+        <div>
+          <div class="case-meta-label">My Role</div>
+          <div class="case-meta-val">Sole First Author (KAIST M.S. Thesis)</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Dataset Scale</div>
+          <div class="case-meta-val">1,580 posts × 5 regions = 7,900 labels</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Predecessor Study</div>
+          <div class="case-meta-val">C3NLP @ ACL 2023 (Sole First Author)</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2308.16705">Read paper (arXiv)</a>
+        <a class="btn" href="https://github.com/nlee0212/CREHate">GitHub repository</a>
+        <a class="btn" href="https://huggingface.co/datasets/nayeon212/CREHate">HuggingFace dataset</a>
+        <a class="btn" href="https://aclanthology.org/2023.c3nlp-1.5/">C3NLP 2023 paper</a>
+      </div>
+    </header>
+
+    <!-- Visual 1: Dataset Composition & Cross-Cultural Disagreement -->
+    <section class="viz-panel" aria-label="CREHate dataset composition and 5-country disagreement breakdown">
+      <div class="viz-header">
+        <div>
+          <h2 class="viz-title">Dataset Composition &amp; Five-Country Disagreement</h2>
+          <p class="viz-caption">1,580 English posts annotated independently across US, UK (GB), Australia (AU), Singapore (SG), and South Africa (ZA) — 5 annotators per country via majority vote.</p>
+        </div>
+      </div>
+
+      <div class="viz-canvas">
+        <svg viewBox="0 0 900 282" role="img" aria-label="CREHate dataset source composition and 5-country cross-cultural agreement breakdown">
+          <!-- Left: Dataset Composition -->
+          <text x="16" y="24" fill="var(--fg)" font-size="14" font-weight="600">1. Post Sources (1,580 total)</text>
+          <text x="16" y="42" fill="var(--muted)" font-size="11.5">CC-SBIC (980) + Cultural Posts from AU/GB/SG/ZA (600)</text>
+
+          <!-- CC-SBIC bars -->
+          <text x="16" y="74" fill="var(--fg)" font-size="12">Reddit (CC-SBIC)</text>
+          <rect x="152" y="63" width="198" height="14" rx="3" fill="var(--accent)"/>
+          <text x="358" y="74" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5">568</text>
+
+          <text x="16" y="100" fill="var(--fg)" font-size="12">Reddit (Cultural)</text>
+          <rect x="152" y="89" width="108" height="14" rx="3" fill="var(--prod)"/>
+          <text x="268" y="100" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5">311</text>
+
+          <text x="16" y="126" fill="var(--fg)" font-size="12">YouTube (Cultural)</text>
+          <rect x="152" y="115" width="101" height="14" rx="3" fill="var(--prod)"/>
+          <text x="261" y="126" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5">289</text>
+
+          <text x="16" y="152" fill="var(--fg)" font-size="12">Twitter (CC-SBIC)</text>
+          <rect x="152" y="141" width="95" height="14" rx="3" fill="var(--accent)"/>
+          <text x="255" y="152" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5">273</text>
+
+          <text x="16" y="178" fill="var(--fg)" font-size="12">Gab (CC-SBIC)</text>
+          <rect x="152" y="167" width="28" height="14" rx="3" fill="var(--accent)"/>
+          <text x="188" y="178" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5">80</text>
+
+          <text x="16" y="204" fill="var(--fg)" font-size="12">Stormfront (CC-SBIC)</text>
+          <rect x="152" y="193" width="21" height="14" rx="3" fill="var(--accent)"/>
+          <text x="181" y="204" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5">59</text>
+
+          <rect x="16" y="232" width="10" height="10" rx="2" fill="var(--accent)"/>
+          <text x="32" y="241" fill="var(--muted)" font-size="11">CC-SBIC re-annotated (980)</text>
+          <rect x="196" y="232" width="10" height="10" rx="2" fill="var(--prod)"/>
+          <text x="212" y="241" fill="var(--muted)" font-size="11">Cultural Posts (600)</text>
+
+          <!-- Vertical Divider -->
+          <line x1="422" y1="16" x2="422" y2="266" stroke="var(--line)" stroke-width="1"/>
+
+          <!-- Right: Consensus & LLM Bias -->
+          <text x="446" y="24" fill="var(--fg)" font-size="14" font-weight="600">2. Five-Country Agreement &amp; LLM Alignment</text>
+          <text x="446" y="42" fill="var(--muted)" font-size="11.5">Regions: US · GB · AU · SG · ZA (bootstrap 10⁵ resamples)</text>
+
+          <!-- Consensus stacked bar -->
+          <rect x="446" y="60" width="246" height="32" rx="5" fill="var(--accent)"/>
+          <text x="569" y="80" text-anchor="middle" fill="var(--bg)" font-family="var(--font-mono)" font-size="12" font-weight="600">56.2% Consensus</text>
+          <rect x="696" y="60" width="190" height="32" rx="5" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.3"/>
+          <text x="791" y="80" text-anchor="middle" fill="var(--warn)" font-family="var(--font-mono)" font-size="12" font-weight="600">43.8% Split</text>
+
+          <!-- Stat Cards inside SVG -->
+          <rect x="446" y="108" width="212" height="68" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <text x="462" y="133" fill="var(--warn)" font-family="var(--font-mono)" font-size="18" font-weight="600">26.0%</text>
+          <text x="462" y="152" fill="var(--fg)" font-size="11.5" font-weight="550">Max Pairwise Diff</text>
+          <text x="462" y="167" fill="var(--muted)" font-size="10.5">Singapore vs. South Africa</text>
+
+          <rect x="674" y="108" width="212" height="68" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <text x="690" y="133" fill="var(--fg)" font-family="var(--font-mono)" font-size="18" font-weight="600">~80%</text>
+          <text x="690" y="152" fill="var(--fg)" font-size="11.5" font-weight="550">GPT-4 US Alignment</text>
+          <text x="690" y="167" fill="var(--muted)" font-size="10.5">Highest on Anglosphere</text>
+
+          <rect x="446" y="190" width="440" height="74" rx="8" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="462" y="214" fill="var(--warn)" font-family="var(--font-mono)" font-size="12.5" font-weight="600">&lt; 8% shift under "in {country}" prompts</text>
+          <text x="462" y="236" fill="var(--muted)" font-size="11.5">Country-specific prompting fails to move zero-shot LLMs</text>
+          <text x="462" y="253" fill="var(--muted)" font-size="11.5">away from default US labeling norms.</text>
+        </svg>
+      </div>
+      <p class="viz-footnote">Source: Dataset table and empirical results from <a href="https://arxiv.org/abs/2308.16705">arXiv:2308.16705</a> and <a href="https://github.com/nlee0212/CREHate">nlee0212/CREHate</a>.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>01 · Problem &amp; Two-Step Construction</h2>
+      <p>
+        Standard English hate speech benchmarks assume a single ground truth — overwhelmingly labeled by North American crowdworkers. That silently embeds one region's speech norms into global moderation models and LLM safety filters.
+      </p>
+      <p>
+        CREHate isolates cultural variation <em>within</em> English through a two-step pipeline: (1) sampling North America-centric SBIC posts alongside newly collected culturally grounded Reddit and YouTube posts retrieved via country-specific hateful keyword surveys in AU, GB, SG, and ZA; and (2) running cross-cultural annotation on a custom Firebase platform with five annotators per country across all five regions (7,900 labels total).
+      </p>
+    </section>
+
+    <section class="case-section">
+      <h2>02 · Why Countries Disagree</h2>
+      <p>
+        Bootstrap significance testing (10⁵ resamples) confirmed that culturally closer country pairs exhibit significantly higher label agreement. Qualitative error analysis traced cross-country disagreement primarily to three drivers: divergent interpretations of <strong>sarcasm</strong>, differing local norms on <strong>divisive sociopolitical topics</strong>, and annotator-level personal bias.
+      </p>
+    </section>
+
+    <!-- Visual 2: Research Lineage -->
+    <section class="case-section" id="lineage">
+      <h2>03 · Research Lineage: From C3NLP 2023 to NAACL 2024</h2>
+      <p>
+        CREHate grew directly out of my earlier first-author workshop paper, <em>Hate Speech Classifiers are Culturally Insensitive</em> (C3NLP @ ACL 2023), where we evaluated monolingual Korean (KOLD), English (SBIC), and Arabic (AHS) classifiers on cross-translated test sets filtered via Round-Trip Translation SBERT similarity (RTT-SBERT) to rule out translation artifacts.
+      </p>
+
+      <div class="viz-panel" style="margin-top:16px">
+        <div class="viz-canvas">
+          <svg viewBox="0 0 900 134" role="img" aria-label="Research lineage from C3NLP 2023 cross-lingual classifier failure to NAACL 2024 CREHate benchmark">
+            <defs>
+              <marker id="arr-lin" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L9 5 L0 9 Z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+            <rect x="12" y="16" width="414" height="102" rx="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.3"/>
+            <text x="28" y="40" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">C3NLP 2023 · DIAGNOSIS</text>
+            <text x="28" y="63" fill="var(--fg)" font-size="13.5" font-weight="600">Hate Speech Classifiers are Culturally Insensitive</text>
+            <text x="28" y="85" fill="var(--warn)" font-family="var(--font-mono)" font-size="11.5">Up to ~50% F1 drop · up to 5× FNR increase</text>
+            <text x="28" y="104" fill="var(--muted)" font-size="11">KO / EN / AR cross-translation with RTT-SBERT filter</text>
+
+            <line x1="426" y1="67" x2="470" y2="67" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-lin)"/>
+
+            <rect x="474" y="16" width="414" height="102" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="490" y="40" fill="var(--accent)" font-family="var(--font-mono)" font-size="10.5">NAACL 2024 · RESOURCE AWARD</text>
+            <text x="490" y="63" fill="var(--fg)" font-size="13.5" font-weight="600">CREHate: Intra-English Cultural Benchmark</text>
+            <text x="490" y="85" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">56.2% consensus · 26% max diff · &lt;8% shift</text>
+            <text x="490" y="104" fill="var(--muted)" font-size="11">Removes translation barrier to isolate cultural variance</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="Case study navigation">
+      <a class="pager-card" href="blend.html">
+        <div class="pager-dir">← Previous case study</div>
+        <div class="pager-title">BLEnD: Everyday Cultural Knowledge (NeurIPS 2024)</div>
+      </a>
+      <a class="pager-card next" href="kobbq.html">
+        <div class="pager-dir">Next case study →</div>
+        <div class="pager-title">KoBBQ: Korean Social Bias Benchmark (TACL 2024)</div>
+      </a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nayeon Lee</span>
+    <span><a href="../index.html">Portfolio Home</a> · <a href="../cv.pdf">CV (PDF)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

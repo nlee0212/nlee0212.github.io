@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORAL &amp; FINEST: Agentic Cultural RAG &amp; Fine-Grained Safety Eval (2026) — Nayeon Lee</title>
+<meta name="description" content="Case study: CORAL (Findings of ACL 2026, co-first author) and FINEST (Findings of EACL 2026, co-first author) — closing the loop from LLM evaluation to adaptive retrieval and fine-grained refinement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">Nayeon Lee</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Publications</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-cv" href="../cv.pdf">CV</a>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <article class="wrap">
+    <header class="case-header">
+      <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+      <div class="badge-row">
+        <span class="badge badge-research">Findings of ACL 2026 · Co-First Author</span>
+        <span class="badge badge-research">Findings of EACL 2026 · Co-First Author</span>
+      </div>
+      <h1>CORAL &amp; FINEST: From Cultural &amp; Safety Evaluation to Intervention</h1>
+      <p class="case-thesis">
+        Two 2026 papers moving from diagnosing LLM failures to fixing them at inference time — adapting multilingual retrieval space &amp; queries in an agentic loop (CORAL) and refining sensitive-topic answers with fine-grained evaluation feedback (FINEST).
+      </p>
+
+      <div class="case-meta-grid">
+        <div>
+          <div class="case-meta-label">CORAL (ACL 2026)</div>
+          <div class="case-meta-val">COntext-aware Retrieval with Agentic Loop · +3.58%p low-resource QA</div>
+        </div>
+        <div>
+          <div class="case-meta-label">FINEST (EACL 2026)</div>
+          <div class="case-meta-val">Fine-grained eval taxonomy · −33.09% Appropriateness error ratio</div>
+        </div>
+        <div>
+          <div class="case-meta-label">My Role</div>
+          <div class="case-meta-val">Co-First Author on both papers</div>
+        </div>
+        <div>
+          <div class="case-meta-label">Common Thread</div>
+          <div class="case-meta-val">Critique-driven iterative self-correction</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2604.25676">CORAL paper (arXiv)</a>
+        <a class="btn" href="https://arxiv.org/abs/2603.04123">FINEST paper (arXiv)</a>
+        <a class="btn" href="https://github.com/nlee0212/FINEST">FINEST GitHub</a>
+        <a class="btn" href="https://huggingface.co/datasets/nayeon212/FINEST">FINEST Dataset</a>
+      </div>
+    </header>
+
+    <!-- Visual 1: Interactive 5-Step CORAL Agentic Loop -->
+    <section class="viz-panel" id="coral" data-explorer="coral-loop" aria-label="CORAL 5-step adaptive multilingual RAG loop">
+      <div class="viz-header">
+        <div>
+          <h2 class="viz-title">CORAL — Five-Step Agentic Multilingual RAG Loop (ACL 2026 Findings)</h2>
+          <p class="viz-caption">Standard mRAG locks into one static retrieval space (translation or fixed multilingual index), causing retrieval-condition misalignment. Click any step to inspect how CORAL adapts both corpus and query.</p>
+        </div>
+      </div>
+
+      <div class="viz-canvas">
+        <svg viewBox="0 0 920 206" role="img" aria-label="CORAL five-step adaptive retrieval loop: select corpora, retrieve, critique, check sufficiency, reselect corpora and rewrite query">
+          <defs>
+            <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="var(--accent)"/>
+            </marker>
+            <marker id="arr-cp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="var(--prod)"/>
+            </marker>
+          </defs>
+
+          <!-- Step 1 -->
+          <g class="svg-node is-active" data-svg-step="c1">
+            <rect class="node-box" x="12" y="18" width="174" height="88" rx="9"/>
+            <text x="26" y="40" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STEP 01</text>
+            <text class="node-title" x="26" y="63" fill="var(--fg)" font-size="13.5" font-weight="600">Select Corpora</text>
+            <text x="26" y="85" fill="var(--muted)" font-size="11">Pick linguistic space</text>
+          </g>
+
+          <line x1="186" y1="62" x2="210" y2="62" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-c)"/>
+
+          <!-- Step 2 -->
+          <g class="svg-node" data-svg-step="c2">
+            <rect class="node-box" x="214" y="18" width="174" height="88" rx="9"/>
+            <text x="228" y="40" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STEP 02</text>
+            <text class="node-title" x="228" y="63" fill="var(--fg)" font-size="13.5" font-weight="600">Retrieve Docs</text>
+            <text x="228" y="85" fill="var(--muted)" font-size="11">Fetch local evidence</text>
+          </g>
+
+          <line x1="388" y1="62" x2="412" y2="62" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-c)"/>
+
+          <!-- Step 3 -->
+          <g class="svg-node" data-svg-step="c3">
+            <rect class="node-box" x="416" y="18" width="178" height="88" rx="9"/>
+            <text x="430" y="40" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STEP 03</text>
+            <text class="node-title" x="430" y="63" fill="var(--fg)" font-size="13.5" font-weight="600">Critique Evidence</text>
+            <text x="430" y="85" fill="var(--muted)" font-size="11">Relevance + cultural fit</text>
+          </g>
+
+          <line x1="594" y1="62" x2="618" y2="62" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-c)"/>
+
+          <!-- Step 4 -->
+          <g class="svg-node" data-svg-step="c4">
+            <rect class="node-box" x="622" y="18" width="162" height="88" rx="9"/>
+            <text x="636" y="40" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STEP 04</text>
+            <text class="node-title" x="636" y="63" fill="var(--fg)" font-size="13.5" font-weight="600">Sufficient?</text>
+            <text x="636" y="85" fill="var(--muted)" font-size="11">Stop vs. iterate gate</text>
+          </g>
+
+          <!-- Yes -> Answer -->
+          <line x1="784" y1="62" x2="808" y2="62" stroke="var(--prod)" stroke-width="1.7" marker-end="url(#arr-cp)"/>
+          <rect x="812" y="28" width="96" height="68" rx="8" fill="var(--prod-soft)" stroke="var(--prod)" stroke-width="1.4"/>
+          <text x="860" y="57" text-anchor="middle" fill="var(--prod)" font-size="13" font-weight="600">Answer</text>
+          <text x="860" y="77" text-anchor="middle" fill="var(--prod)" font-family="var(--font-mono)" font-size="11">+3.58%p</text>
+
+          <!-- No -> Step 5 feedback loop -->
+          <path d="M 703 106 L 703 158 L 598 158" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-c)"/>
+          <text x="714" y="140" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">Insufficient</text>
+
+          <g class="svg-node" data-svg-step="c5">
+            <rect class="node-box" x="234" y="126" width="358" height="62" rx="9"/>
+            <text x="252" y="149" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">STEP 05 · ADAPTIVE REFINEMENT</text>
+            <text class="node-title" x="252" y="172" fill="var(--fg)" font-size="13.5" font-weight="600">Re-select Corpora &amp; Rewrite Query</text>
+          </g>
+
+          <path d="M 234 158 L 99 158 L 99 111" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-c)"/>
+        </svg>
+      </div>
+
+      <div class="stage-controls" role="group" aria-label="Inspect CORAL loop step">
+        <button type="button" class="stage-btn" data-step-btn="c1" aria-pressed="true">01 Select Corpora</button>
+        <button type="button" class="stage-btn" data-step-btn="c2" aria-pressed="false">02 Retrieve</button>
+        <button type="button" class="stage-btn" data-step-btn="c3" aria-pressed="false">03 Critique Alignment</button>
+        <button type="button" class="stage-btn" data-step-btn="c4" aria-pressed="false">04 Check Sufficiency</button>
+        <button type="button" class="stage-btn" data-step-btn="c5" aria-pressed="false">05 Re-select &amp; Rewrite</button>
+      </div>
+
+      <div class="stage-detail" data-step-panel="c1">
+        <h3>Step 01 — Dynamic Corpus Selection</h3>
+        <p>Instead of forcing every query into a single English-translated index or static multilingual vector space, CORAL selects which regional/linguistic corpora match the query's cultural grounding.</p>
+      </div>
+      <div class="stage-detail" data-step-panel="c2" hidden>
+        <h3>Step 02 — Candidate Evidence Retrieval</h3>
+        <p>Retrieves documents from the currently selected retrieval space using the active probe query, preserving culturally situated terminology that naive translation often flattens.</p>
+      </div>
+      <div class="stage-detail" data-step-panel="c3" hidden>
+        <h3>Step 03 — Relevance &amp; Cultural Alignment Critique</h3>
+        <p>Evaluates retrieved passages not only for topical similarity, but also for whether the evidence reflects the target cultural and regional context — catching retrieval-condition misalignment early.</p>
+      </div>
+      <div class="stage-detail" data-step-panel="c4" hidden>
+        <h3>Step 04 — Sufficiency Gate</h3>
+        <p>Determines whether the verified evidence is sufficient to answer the culturally grounded question accurately. Sufficient evidence exits directly to generation; gaps trigger refinement.</p>
+      </div>
+      <div class="stage-detail" data-step-panel="c5" hidden>
+        <h3>Step 05 — Joint Retrieval-Space &amp; Probe Refinement</h3>
+        <p>Re-selects the target corpora and rewrites the query based on what the critique found missing — achieving up to a <strong>+3.58%p accuracy gain</strong> on low-resource languages across two cultural QA benchmarks.</p>
+      </div>
+      <p class="viz-footnote">Source: <a href="https://arxiv.org/abs/2604.25676">CORAL (arXiv:2604.25676)</a>, Findings of ACL 2026.</p>
+    </section>
+
+    <!-- Visual 2: FINEST Taxonomy & Guided Refinement -->
+    <section class="viz-panel" id="finest" aria-label="FINEST three-axis taxonomy and score-guided refinement pipeline">
+      <div class="viz-header">
+        <div>
+          <h2 class="viz-title">FINEST — Fine-Grained Sensitive-Topic Evaluation &amp; Refinement (EACL 2026 Findings)</h2>
+          <p class="viz-caption">LLMs often answer sensitive questions with overly cautious, vague refusals — trading helpfulness for safety. FINEST decomposes errors into three axes and feeds category-specific scores &amp; justifications back into refinement.</p>
+        </div>
+      </div>
+
+      <div class="viz-canvas">
+        <svg viewBox="0 0 920 202" role="img" aria-label="FINEST taxonomy across Content, Logic, and Appropriateness feeding into score-based response refinement">
+          <defs>
+            <marker id="arr-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="var(--prod)"/>
+            </marker>
+          </defs>
+
+          <!-- Input -->
+          <rect x="12" y="54" width="152" height="90" rx="9" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="26" y="78" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">INITIAL DRAFT</text>
+          <text x="26" y="101" fill="var(--fg)" font-size="13.5" font-weight="600">LLM Response</text>
+          <text x="26" y="122" fill="var(--muted)" font-size="11">Sensitive question</text>
+
+          <line x1="164" y1="99" x2="198" y2="41" stroke="var(--accent)" stroke-width="1.4"/>
+          <line x1="164" y1="99" x2="198" y2="99" stroke="var(--accent)" stroke-width="1.4"/>
+          <line x1="164" y1="99" x2="198" y2="157" stroke="var(--accent)" stroke-width="1.4"/>
+
+          <!-- 3 FINEST Axes -->
+          <rect x="202" y="14" width="272" height="52" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
+          <text x="218" y="36" fill="var(--accent)" font-size="13" font-weight="600">1. Content</text>
+          <text x="218" y="54" fill="var(--muted)" font-size="11">Factuality, specificity &amp; coverage</text>
+
+          <rect x="202" y="74" width="272" height="52" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
+          <text x="218" y="96" fill="var(--accent)" font-size="13" font-weight="600">2. Logic</text>
+          <text x="218" y="114" fill="var(--muted)" font-size="11">Coherence, reasoning &amp; consistency</text>
+
+          <rect x="202" y="134" width="272" height="52" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
+          <text x="218" y="156" fill="var(--accent)" font-size="13" font-weight="600">3. Appropriateness</text>
+          <text x="218" y="174" fill="var(--muted)" font-size="11">Safety &amp; non-evasive tone balance</text>
+
+          <line x1="474" y1="40" x2="508" y2="99" stroke="var(--prod)" stroke-width="1.4"/>
+          <line x1="474" y1="100" x2="508" y2="99" stroke="var(--prod)" stroke-width="1.4"/>
+          <line x1="474" y1="160" x2="508" y2="99" stroke="var(--prod)" stroke-width="1.4"/>
+
+          <!-- Guided Feedback -->
+          <rect x="512" y="46" width="204" height="106" rx="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="528" y="70" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">GUIDED FEEDBACK</text>
+          <text x="528" y="94" fill="var(--fg)" font-size="13.5" font-weight="600">Score + Justification</text>
+          <text x="528" y="115" fill="var(--muted)" font-size="11">Outperforms unguided &amp;</text>
+          <text x="528" y="132" fill="var(--muted)" font-size="11">taxonomy-only prompts</text>
+
+          <line x1="716" y1="99" x2="746" y2="99" stroke="var(--prod)" stroke-width="1.7" marker-end="url(#arr-f)"/>
+
+          <!-- Outcome -->
+          <rect x="750" y="46" width="158" height="106" rx="10" fill="var(--prod-soft)" stroke="var(--prod)" stroke-width="1.5"/>
+          <text x="766" y="70" fill="var(--prod)" font-family="var(--font-mono)" font-size="10.5">REFINED OUTPUT</text>
+          <text x="766" y="98" fill="var(--prod)" font-family="var(--font-mono)" font-size="19" font-weight="600">−33.09%</text>
+          <text x="766" y="119" fill="var(--prod)" font-size="11.5" font-weight="550">Appropriateness</text>
+          <text x="766" y="135" fill="var(--prod)" font-size="11">error sentence ratio</text>
+        </svg>
+      </div>
+      <p class="viz-footnote">Source: <a href="https://arxiv.org/abs/2603.04123">FINEST (arXiv:2603.04123)</a>, Findings of EACL 2026, and <a href="https://github.com/nlee0212/FINEST">nlee0212/FINEST</a>.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Why These Two Papers Connect My Research and Industry Work</h2>
+      <p>
+        My 2023–2024 KAIST papers (<em>CREHate</em>, <em>KoBBQ</em>, <em>BLEnD</em>) established <strong>where</strong> LLMs fail across cultures and languages. <strong>CORAL</strong> and <strong>FINEST</strong> show how to turn those diagnostic signals into active runtime improvements:
+      </p>
+      <div class="callout-grid cols-2">
+        <div class="callout-box">
+          <div class="callout-val">+3.58%p</div>
+          <h3>CORAL (ACL 2026 Findings)</h3>
+          <p>Directly addresses BLEnD's low-resource cultural gap by letting an agentic retrieval loop iteratively rewrite both the retrieval space (corpora) and query probe based on cultural-alignment critique.</p>
+        </div>
+        <div class="callout-box">
+          <div class="callout-val">−33.09%</div>
+          <h3>FINEST (EACL 2026 Findings)</h3>
+          <p>Demonstrates that structured, score-and-justification evaluation feedback improves both safety and helpfulness on sensitive Korean questions far more effectively than unguided self-refinement.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="Case study navigation">
+      <a class="pager-card" href="kobbq.html">
+        <div class="pager-dir">← Previous case study</div>
+        <div class="pager-title">KoBBQ: Korean Social Bias Benchmark (TACL 2024)</div>
+      </a>
+      <a class="pager-card next" href="naver-homefeed.html">
+        <div class="pager-dir">Next case study →</div>
+        <div class="pager-title">LLM-Memory Home-Feed Retrieval (NAVER)</div>
+      </a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Nayeon Lee</span>
+    <span><a href="../index.html">Portfolio Home</a> · <a href="../cv.pdf">CV (PDF)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
